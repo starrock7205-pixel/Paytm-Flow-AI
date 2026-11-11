@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paytm FlowAI — Track 2: AI-Powered Financial Journeys</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paytm: {
+              blue: '#002E6E',
+              dark: '#001F4D',
+              deep: '#00122E',
+              cyan: '#00BAF2',
+              cyanLight: '#4DE0FF',
+              cyanGlow: 'rgba(0, 186, 242, 0.4)',
+              green: '#00C269',
+              greenLight: '#34D399',
+              amber: '#FF9900',
+              red: '#FF3B30',
+              slate: '#F4F7FB',
+              slateDark: '#0A1931',
+              cardDark: '#0D2144',
+              borderDark: '#1E3A8A'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            'paytm-card': '0 10px 30px -5px rgba(0, 46, 110, 0.08), 0 4px 12px -2px rgba(0, 46, 110, 0.04)',
+            'paytm-glow': '0 0 25px rgba(0, 186, 242, 0.45)',
+            'paytm-inner': 'inset 0 2px 4px 0 rgba(0, 18, 46, 0.25)'
+          },
+          animation: {
+            'laser-scan': 'laserScan 2.2s ease-in-out infinite alternate',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow-cyan': 'glowCyan 2s ease-in-out infinite alternate',
+            'float': 'float 3s ease-in-out infinite'
+          },
+          keyframes: {
+            laserScan: {
+              '0%': { top: '0%' },
+              '100%': { top: '96%' }
+            },
+            glowCyan: {
+              '0%': { boxShadow: '0 0 10px rgba(0, 186, 242, 0.3)' },
+              '100%': { boxShadow: '0 0 25px rgba(0, 186, 242, 0.8), 0 0 40px rgba(0, 186, 242, 0.4)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-6px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #00122E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00BAF2;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4DE0FF;
+    }
+
+    /* Range Slider Styling */
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type=range]:focus {
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 10px;
+      cursor: pointer;
+      background: #001F4D;
+      border-radius: 6px;
+      border: 1px solid #1E3A8A;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      background: #00BAF2;
+      cursor: pointer;
+      -webkit-appearance: none;
+      margin-top: -7px;
+      box-shadow: 0 0 12px #00BAF2, 0 0 20px rgba(0, 186, 242, 0.6);
+      border: 2px solid #FFFFFF;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 18px #4DE0FF, 0 0 28px rgba(0, 186, 242, 0.9);
+    }
+    input[type=range]::-moz-range-thumb {
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      background: #00BAF2;
+      cursor: pointer;
+      box-shadow: 0 0 12px #00BAF2;
+      border: 2px solid #FFFFFF;
+    }
+
+    /* Bounding Box Styling */
+    .bbox-active {
+      position: absolute;
+      border: 2px solid #00C269;
+      background: rgba(0, 194, 105, 0.15);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 8px rgba(0, 194, 105, 0.4);
+    }
+    .bbox-active:hover {
+      background: rgba(0, 186, 242, 0.3);
+      border-color: #00BAF2;
+      box-shadow: 0 0 16px rgba(0, 186, 242, 0.8);
+      z-index: 20;
+    }
+
+    /* Laser Line */
+    .laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, #00BAF2 20%, #4DE0FF 50%, #00BAF2 80%, transparent 100%);
+      box-shadow: 0 0 15px #00BAF2, 0 0 30px #4DE0FF, 0 0 45px #00BAF2;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .laser-flare {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 10px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      filter: blur(2px);
+      box-shadow: 0 0 20px #00BAF2;
+    }
+
+    /* Holographic Grid overlay */
+    .holo-grid {
+      background-size: 20px 20px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 186, 242, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 186, 242, 0.05) 1px, transparent 1px);
+    }
+
+    /* Confetti Particle */
+    .confetti-particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confettiFall 2.5s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(350px) rotate(720deg) scale(0.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-paytm-slate text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-paytm-cyan selection:text-paytm-deep">
+
+  <!-- ========================================== -->
+  <!-- 1. TELEMETRY & COMPLIANCE HEADER -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-40 bg-paytm-deep/95 backdrop-blur-md border-b border-paytm-blue text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Telemetry Status Bar -->
+      <div class="py-2 border-b border-paytm-blue/40 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-slate-300 gap-2">
+        <div class="flex items-center space-x-2">
+          <span class="w-2 h-2 rounded-full bg-paytm-green animate-ping"></span>
+          <span class="w-2 h-2 rounded-full bg-paytm-green -ml-4"></span>
+          <span class="font-bold text-white tracking-wide">Paytm Secure Financial Gateway</span>
+          <span class="text-slate-400">| Track 2: AI-Powered Journeys</span>
+        </div>
+        <div class="flex items-center space-x-3 text-slate-300">
+          <span class="px-2 py-0.5 rounded bg-paytm-dark border border-paytm-borderDark text-paytm-cyan font-semibold">
+            DPI Stack: AA + DigiLocker + e-NACH
+          </span>
+          <span class="text-paytm-green font-semibold flex items-center space-x-1">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            <span>RBI Digital Lending Compliant</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Navigation & Journey Switcher -->
+      <div class="flex items-center justify-between py-3">
+        
+        <!-- Left: Brand Badge -->
+        <div class="flex items-center space-x-3 group cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-paytm-blue to-paytm-cyan flex items-center justify-center p-2 shadow-lg shadow-paytm-cyan/20 group-hover:scale-105 transition-transform duration-200">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-white fill-current" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-extrabold text-xl tracking-tight text-white">Paytm</span>
+              <span class="px-2 py-0.5 text-[10px] font-mono font-bold tracking-wider uppercase bg-paytm-cyan/20 text-paytm-cyan border border-paytm-cyan/40 rounded-md">FlowAI</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium">Enterprise Financial Verification Architecture</p>
+          </div>
+        </div>
+
+        <!-- Center: 2-Path Dual Journey Switcher -->
+        <div class="hidden md:flex items-center justify-center">
+          <div class="bg-paytm-deep p-1 rounded-2xl border border-paytm-borderDark inline-flex shadow-paytm-inner">
+            <button id="journeyLoanTab" onclick="switchJourney('loan')" class="px-5 py-2 rounded-xl font-bold text-xs transition-all duration-200 flex items-center space-x-2 bg-paytm-cyan text-paytm-deep shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Paytm Instant Personal Loan / Credit Onboarding</span>
+            </button>
+
+            <button id="journeyInsuranceTab" onclick="switchJourney('insurance')" class="px-5 py-2 rounded-xl font-bold text-xs transition-all duration-200 flex items-center space-x-2 text-slate-300 hover:text-white">
+              <svg class="w-4 h-4 text-paytm-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+              <span>Paytm Instant Insurance Claim & Verification</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Latency & Audio Toggle -->
+        <div class="flex items-center space-x-3">
+          <div class="hidden lg:flex flex-col text-right font-mono text-[11px]">
+            <span class="text-paytm-cyan font-semibold flex items-center justify-end space-x-1">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-paytm-cyan animate-pulse"></span>
+              <span>ap-south-1 (Mumbai)</span>
+            </span>
+            <span class="text-slate-400" id="livePingCounter">RTT: 12ms • Loss: 0.00%</span>
+          </div>
+
+          <button id="soundToggleBtn" onclick="toggleAudio()" class="p-2 rounded-xl bg-paytm-slateDark/80 hover:bg-paytm-dark border border-paytm-borderDark text-paytm-cyan hover:text-white transition-all shadow-md" title="Toggle Sound Feedback">
+            <svg id="soundIconOn" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+            <svg id="soundIconOff" class="w-4 h-4 hidden text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Journey Switcher Bar -->
+      <div class="md:hidden py-2.5 border-t border-paytm-blue/60 flex items-center justify-center">
+        <div class="bg-paytm-deep p-1 rounded-xl border border-paytm-borderDark flex w-full">
+          <button id="journeyLoanTabMob" onclick="switchJourney('loan')" class="flex-1 py-1.5 text-center rounded-lg font-bold text-xs bg-paytm-cyan text-paytm-deep">
+            Personal Loan
+          </button>
+          <button id="journeyInsuranceTabMob" onclick="switchJourney('insurance')" class="flex-1 py-1.5 text-center rounded-lg font-bold text-xs text-slate-300">
+            Insurance Claim
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MAIN WORKSPACE DASHBOARD -->
+  <!-- ========================================== -->
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+
+    <!-- HERO BANNER -->
+    <div class="rounded-3xl bg-gradient-to-r from-paytm-blue via-paytm-dark to-paytm-deep p-6 sm:p-8 text-white shadow-paytm-card border border-paytm-borderDark flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-paytm-cyan/10 blur-3xl pointer-events-none"></div>
+      
+      <div class="space-y-2 z-10">
+        <div class="flex items-center space-x-2.5">
+          <span class="px-2.5 py-1 text-[11px] font-mono font-bold uppercase rounded-md bg-paytm-green/20 text-paytm-green border border-paytm-green/30 flex items-center space-x-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-paytm-green"></span>
+            <span id="heroJourneyTag">ACTIVE WORKFLOW: INSTANT CREDIT UNDERWRITING</span>
+          </span>
+          <span class="text-xs text-slate-400 font-mono">FLOW-ID: PYTM-2026-X81</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight" id="heroTitle">
+          Automated Financial Verification & Instant Disbursal
+        </h1>
+        <p class="text-sm text-slate-300 max-w-2xl" id="heroSubtitle">
+          Multimodal document vision validates income records in real time, deconstructs regulatory policy clauses, and triggers sub-30s account settlement via Account Aggregator.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-4 z-10 shrink-0">
+        <div class="text-center px-4 py-3 rounded-2xl bg-paytm-slateDark/80 border border-paytm-borderDark shadow-inner">
+          <div class="text-2xl font-extrabold text-paytm-cyan font-mono" id="statSlaTime">&lt; 28s</div>
+          <div class="text-[11px] text-slate-400 font-medium">Pipeline Disbursal SLA</div>
+        </div>
+        <div class="text-center px-4 py-3 rounded-2xl bg-paytm-slateDark/80 border border-paytm-borderDark shadow-inner">
+          <div class="text-2xl font-extrabold text-paytm-green font-mono">99.8%</div>
+          <div class="text-[11px] text-slate-400 font-medium">Integrity Confidence</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-COLUMN WORKSPACE: MODULE A & MODULE B -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- ==================================================== -->
+      <!-- MODULE A: MULTIMODAL DOCUMENT VISION SCANNER (7 COLS) -->
+      <!-- ==================================================== -->
+      <section class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 shadow-paytm-card border border-slate-200/80 flex flex-col space-y-6 relative overflow-hidden">
+        
+        <!-- Header & Badges -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-paytm-cyan"></span>
+              <h2 class="text-lg font-bold text-paytm-blue">Module A • Multimodal Document Vision Scanner</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Sub-Pixel Forensic Document Inspection & Hologram Audit</p>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <span id="badgeTamper" class="px-2.5 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center space-x-1">
+              <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Tamper-Risk: Low Risk</span>
+            </span>
+            <span id="badgeIntegrity" class="px-2.5 py-1 text-xs font-mono font-bold rounded-lg bg-paytm-cyan/10 text-paytm-blue border border-paytm-cyan/30">
+              Integrity: 99.8% Valid
+            </span>
+          </div>
+        </div>
+
+        <!-- Preset Buttons Bar -->
+        <div class="space-y-2">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-500 font-mono flex items-center justify-between">
+            <span>Instant Demo Presets:</span>
+            <span class="text-[11px] text-paytm-cyan font-normal lowercase">click preset to trigger laser scan</span>
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="loadDocumentPreset('pan')" id="presetBtn-pan" class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 flex items-center justify-center space-x-1.5 bg-paytm-blue text-white border-paytm-blue shadow-md">
+              <span>🪪</span>
+              <span>Test PAN Card</span>
+            </button>
+            <button onclick="loadDocumentPreset('salary')" id="presetBtn-salary" class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 flex items-center justify-center space-x-1.5 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              <span>📄</span>
+              <span>Salary Slip</span>
+            </button>
+            <button onclick="loadDocumentPreset('invoice')" id="presetBtn-invoice" class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 flex items-center justify-center space-x-1.5 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              <span>🏥</span>
+              <span>Claim Invoice</span>
+            </button>
+            <button onclick="loadDocumentPreset('motor')" id="presetBtn-motor" class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 flex items-center justify-center space-x-1.5 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              <span>🚗</span>
+              <span>Motor Survey</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Upload Zone -->
+        <div id="dropZone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="triggerFileInput()" class="border-2 border-dashed border-slate-300 hover:border-paytm-cyan bg-slate-50/80 hover:bg-sky-50/40 rounded-2xl p-4 text-center cursor-pointer transition-all duration-200 group">
+          <input type="file" id="fileInput" class="hidden" accept="image/*,.pdf" onchange="handleFileSelect(event)">
+          <div class="flex items-center justify-center space-x-3 text-slate-600">
+            <div class="w-10 h-10 rounded-xl bg-paytm-cyan/10 text-paytm-cyan flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+            </div>
+            <div class="text-left text-xs">
+              <p class="font-bold text-slate-800">Drag & Drop custom KYC/Salary/Claim doc or <span class="text-paytm-cyan underline">browse</span></p>
+              <p class="text-slate-400">PDF, JPG, PNG up to 25MB • Direct NSDL/DigiLocker Verification</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SYNTHETIC DOCUMENT VIEWER & LASER SCANNER -->
+        <div class="relative bg-paytm-deep rounded-2xl border-2 border-paytm-borderDark p-4 shadow-2xl overflow-hidden min-h-[360px] flex flex-col justify-between">
+          
+          <!-- Background Grid Overlay -->
+          <div class="absolute inset-0 holo-grid pointer-events-none opacity-40"></div>
+
+          <!-- Top Status Bar -->
+          <div class="relative z-20 flex items-center justify-between text-[11px] font-mono text-slate-300 pb-2 border-b border-paytm-borderDark/80">
+            <div class="flex items-center space-x-2">
+              <span class="w-2 h-2 rounded-full bg-paytm-green animate-pulse"></span>
+              <span id="docCanvasTitle" class="font-bold text-white">NSDL_FORM_49A_PAN_VALIDATED.PDF</span>
+            </div>
+            <div class="flex items-center space-x-3 text-slate-400">
+              <span id="scanCoordinateLabel" class="text-paytm-cyan">X: 184px | Y: 240px</span>
+              <span>1200 DPI • RGB</span>
+            </div>
+          </div>
+
+          <!-- Document Canvas Stage -->
+          <div id="documentStage" class="relative my-3 bg-slate-900 rounded-xl overflow-hidden border border-slate-700/60 p-2 sm:p-4 flex items-center justify-center min-h-[260px]">
+            
+            <!-- Laser Scan Beam -->
+            <div id="laserBeam" class="laser-line animate-laser-scan">
+              <div class="laser-flare"></div>
+            </div>
+
+            <!-- SVG Synthetic Document Container -->
+            <div id="svgDocumentContainer" class="relative w-full max-w-[520px] aspect-[1.58/1] shadow-2xl rounded-lg overflow-hidden transition-all duration-300">
+              <!-- Rendered via JavaScript -->
+            </div>
+
+            <!-- Bounding Boxes Overlay Layer -->
+            <div id="boundingBoxesLayer" class="absolute inset-0 pointer-events-auto">
+              <!-- Rendered via JavaScript -->
+            </div>
+
+          </div>
+
+          <!-- Controls Bar -->
+          <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-paytm-borderDark/80 text-xs">
+            <div class="flex items-center space-x-2">
+              <button onclick="toggleBoundingBoxes()" id="btnToggleBBox" class="px-2.5 py-1.5 rounded-lg bg-paytm-slateDark hover:bg-paytm-dark border border-paytm-borderDark text-slate-200 font-mono flex items-center space-x-1.5 transition-colors">
+                <svg class="w-3.5 h-3.5 text-paytm-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+                <span>Bounding Boxes: ON</span>
+              </button>
+              
+              <button onclick="retriggerLaserScan()" class="px-2.5 py-1.5 rounded-lg bg-paytm-slateDark hover:bg-paytm-dark border border-paytm-borderDark text-paytm-cyan font-mono flex items-center space-x-1.5 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>Re-Scan Laser</span>
+              </button>
+            </div>
+
+            <div class="flex items-center space-x-2 font-mono text-[11px] text-slate-400">
+              <span class="text-paytm-green flex items-center space-x-1">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>NSDL / DigiLocker Cryptographically Signed</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extracted Attributes Checklist -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 font-mono flex items-center space-x-2">
+              <svg class="w-4 h-4 text-paytm-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+              </svg>
+              <span>Extracted & Validated Attributes</span>
+            </h3>
+            <span class="text-[11px] font-mono text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+              4/4 Verified
+            </span>
+          </div>
+
+          <div id="ocrFieldList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- MODULE B: AI FINANCIAL JARGON & CLAUSE TRANSLATOR (5 COLS) -->
+      <!-- ==================================================== -->
+      <section class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 shadow-paytm-card border border-slate-200/80 flex flex-col space-y-6">
+        
+        <!-- Header -->
+        <div class="pb-4 border-b border-slate-100">
+          <div class="flex items-center space-x-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-paytm-amber"></span>
+            <h2 class="text-lg font-bold text-paytm-blue">Module B • AI Financial Jargon & Clause Translator</h2>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">RBI Key Fact Statement (KFS) • Zero-Trap Consumer Transparency</p>
+        </div>
+
+        <!-- Clause Presets Pills -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-500 font-mono">
+            Fine-Print Policy Samples:
+          </label>
+          <div class="flex flex-wrap gap-1.5" id="clauseTabContainer">
+            <button onclick="loadClausePreset(0)" id="clauseTab-0" class="clause-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-paytm-blue text-white shadow-sm">
+              Pre-closure Penalty
+            </button>
+            <button onclick="loadClausePreset(1)" id="clauseTab-1" class="clause-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Floating APR Reset
+            </button>
+            <button onclick="loadClausePreset(2)" id="clauseTab-2" class="clause-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Room Rent Sub-limit
+            </button>
+            <button onclick="loadClausePreset(3)" id="clauseTab-3" class="clause-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Daily Penal Interest
+            </button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison Matrix -->
+        <div class="space-y-4">
+          
+          <!-- Interactive Quick Chat / Query Bar -->
+          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-600">
+              <span class="flex items-center space-x-1.5 font-bold text-paytm-blue">
+                <span>💬</span>
+                <span>Ask FlowAI or Query Any Clause:</span>
+              </span>
+              <span class="text-[10px] text-slate-400">press [Enter] to query</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <input type="text" id="custom-clause-input" onkeydown="handleUserChatInput(event)" class="flex-1 py-2 px-3 text-xs font-mono bg-white border border-slate-300 rounded-xl focus:border-paytm-cyan focus:ring-2 focus:ring-paytm-cyan/20 outline-none transition" placeholder="Type 'hi', ask about 'loan', or query a clause..." />
+              <button onclick="handleUserChatInput({ key: 'Enter' })" class="px-3.5 py-2 rounded-xl bg-paytm-blue hover:bg-paytm-dark text-white font-bold text-xs font-mono shrink-0 transition shadow-sm">
+                Ask &rarr;
+              </button>
+            </div>
+            <div id="custom-translation-output" class="hidden text-xs p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 leading-relaxed font-sans">
+              <!-- AI response rendered dynamically -->
+            </div>
+          </div>
+          
+          <!-- Original Complex Fine Print -->
+          <div class="rounded-2xl bg-rose-50/60 border border-rose-200 p-4 space-y-2 relative">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-rose-800 flex items-center space-x-1.5">
+                <svg class="w-4 h-4 text-rose-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                </svg>
+                <span>Original Fine Print Clause</span>
+              </span>
+              <span id="trapSeverityBadge" class="px-2 py-0.5 font-mono text-[10px] font-bold rounded bg-rose-200 text-rose-900">
+                Trap Risk: 8.8/10
+              </span>
+            </div>
+            
+            <p id="originalClauseText" class="text-xs text-rose-950 font-serif leading-relaxed italic bg-white/70 p-3 rounded-xl border border-rose-100">
+              "Foreclosure charges shall be levied at 5.0% + applicable GST on the aggregate outstanding principal balance in the event of pre-payment prior to lock-in expiration of twenty-four (24) billing cycles."
+            </p>
+
+            <div class="flex items-center justify-between text-[11px] text-rose-700 font-mono pt-1">
+              <span>Cognitive Reading Level: <strong class="text-rose-900">Post-Graduate (Grade 18.2)</strong></span>
+              <span class="text-rose-600 underline cursor-pointer" onclick="openClauseSimplifier()">Custom test &rarr;</span>
+            </div>
+          </div>
+
+          <!-- Plain Transparent Language -->
+          <div class="rounded-2xl bg-emerald-50/80 border-2 border-emerald-300 p-4 space-y-3 relative shadow-sm">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-emerald-900 flex items-center space-x-1.5">
+                <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Paytm Plain-Language Consumer Protection (RBI KFS)</span>
+              </span>
+              <span class="px-2 py-0.5 font-mono text-[10px] font-bold rounded bg-emerald-200 text-emerald-900">
+                100% Transparent
+              </span>
+            </div>
+
+            <div id="simplifiedClausePoints" class="space-y-2 text-xs text-slate-700">
+              <!-- Dynamically populated via JS -->
+            </div>
+
+            <!-- Financial Impact Box -->
+            <div id="walletImpactBox" class="p-2.5 rounded-xl bg-white border border-emerald-200 flex items-center justify-between text-xs">
+              <span class="text-slate-600 font-medium">Direct Wallet Impact:</span>
+              <span id="walletSavingsTag" class="font-bold text-emerald-700 font-mono">₹0 Prepayment Penalty (Saved ₹11,800)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Simplifier Drawer Button -->
+        <div class="pt-2 border-t border-slate-100">
+          <button onclick="openClauseSimplifier()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-paytm-dark to-paytm-blue hover:from-paytm-blue hover:to-paytm-dark text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-md transition-all">
+            <svg class="w-4 h-4 text-paytm-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+            <span>Custom Policy Clause Simplifier Drawer &rarr;</span>
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- MODULE C: DYNAMIC FINANCIAL ENGINE & INSTANT SUBMISSION -->
+    <!-- ==================================================== -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-paytm-card border border-slate-200/80 space-y-8">
+      
+      <!-- Module Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="w-3 h-3 rounded-full bg-paytm-green"></span>
+            <h2 class="text-xl font-extrabold text-paytm-blue" id="moduleCTitle">
+              Module C • Dynamic Financial Engine & Instant Disbursal API
+            </h2>
+          </div>
+          <p class="text-xs text-slate-500 mt-1" id="moduleCSubtitle">
+            Real-Time Compound Amortization • Credit Tier APR Calibration • Sub-30s NPCI E-Mandate
+          </p>
+        </div>
+
+        <!-- Disbursal SLA Badge -->
+        <div class="flex items-center space-x-3">
+          <div class="px-4 py-2 rounded-xl bg-paytm-deep text-white border border-paytm-blue flex items-center space-x-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-paytm-green animate-ping"></span>
+            <div class="text-left font-mono">
+              <div class="text-[10px] text-slate-400 uppercase">Automated Pipeline SLA</div>
+              <div class="text-xs font-bold text-paytm-cyan" id="slaTimerEstimate">Instant: 24.8s Disbursal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Interactive Controls Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left 7 Cols: Sliders & Tenure Selectors -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Loan Amount / Claim Amount Slider Box -->
+          <div class="space-y-3 bg-slate-50/80 p-5 rounded-2xl border border-slate-200">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-600 font-mono" id="sliderLabelPrimary">
+                Requested Credit Amount:
+              </label>
+              <div class="text-2xl font-extrabold text-paytm-blue font-mono flex items-center" id="displayPrimaryAmount">
+                ₹2,00,000
+              </div>
+            </div>
+
+            <!-- Range Slider -->
+            <input type="range" id="amountRangeSlider" min="10000" max="500000" step="5000" value="200000" oninput="handleAmountSliderChange(this.value)">
+
+            <!-- Quick Pill Presets -->
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-slate-400 font-mono">Min: ₹10,000</span>
+              <div class="flex items-center space-x-1.5" id="amountPresetChips">
+                <button onclick="setAmount(50000)" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-white border border-slate-200 hover:border-paytm-cyan text-slate-700 transition">₹50K</button>
+                <button onclick="setAmount(150000)" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-white border border-slate-200 hover:border-paytm-cyan text-slate-700 transition">₹1.5L</button>
+                <button onclick="setAmount(200000)" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-paytm-blue text-white border border-paytm-blue transition">₹2L</button>
+                <button onclick="setAmount(350000)" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-white border border-slate-200 hover:border-paytm-cyan text-slate-700 transition">₹3.5L</button>
+                <button onclick="setAmount(500000)" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-white border border-slate-200 hover:border-paytm-cyan text-slate-700 transition">₹5L</button>
+              </div>
+              <span class="text-[11px] text-slate-400 font-mono">Max: ₹5,00,000</span>
+            </div>
+          </div>
+
+          <!-- Loan Tenure Selector -->
+          <div class="space-y-3 bg-slate-50/80 p-5 rounded-2xl border border-slate-200" id="tenureContainer">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-600 font-mono">
+                Repayment Tenure (Months):
+              </label>
+              <div class="text-lg font-bold text-paytm-blue font-mono" id="displayTenureMonths">
+                12 Months
+              </div>
+            </div>
+
+            <!-- Tenure Selector Buttons -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="tenurePills">
+              <button onclick="setTenure(3)" id="tenure-3" class="tenure-btn py-2 text-xs font-bold rounded-xl border bg-white border-slate-200 text-slate-700 hover:border-paytm-cyan transition">3 Mo</button>
+              <button onclick="setTenure(6)" id="tenure-6" class="tenure-btn py-2 text-xs font-bold rounded-xl border bg-white border-slate-200 text-slate-700 hover:border-paytm-cyan transition">6 Mo</button>
+              <button onclick="setTenure(12)" id="tenure-12" class="tenure-btn py-2 text-xs font-bold rounded-xl border bg-paytm-blue border-paytm-blue text-white shadow-md transition">12 Mo</button>
+              <button onclick="setTenure(18)" id="tenure-18" class="tenure-btn py-2 text-xs font-bold rounded-xl border bg-white border-slate-200 text-slate-700 hover:border-paytm-cyan transition">18 Mo</button>
+              <button onclick="setTenure(24)" id="tenure-24" class="tenure-btn py-2 text-xs font-bold rounded-xl border bg-white border-slate-200 text-slate-700 hover:border-paytm-cyan transition">24 Mo</button>
+              <button onclick="setTenure(36)" id="tenure-36" class="tenure-btn py-2 text-xs font-bold rounded-xl border bg-white border-slate-200 text-slate-700 hover:border-paytm-cyan transition">36 Mo</button>
+            </div>
+          </div>
+
+          <!-- Risk Profile Scoring -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+            <div class="flex items-center space-x-3">
+              <div class="w-9 h-9 rounded-xl bg-paytm-cyan/20 text-paytm-blue flex items-center justify-center font-bold">
+                ⚡
+              </div>
+              <div>
+                <div class="text-xs font-bold text-paytm-blue">Credit Bureau Scoring (CIBIL Pull)</div>
+                <div class="text-[11px] text-slate-500 font-mono" id="cibilScoreLabel">Score: 792 (Super Prime Tier 1) • Verified</div>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-2">
+              <span class="text-xs text-slate-600 font-medium">Effective APR:</span>
+              <span id="displayAprRate" class="px-3 py-1 rounded-lg bg-paytm-blue text-white font-mono font-bold text-xs">
+                10.50% p.a.
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 5 Cols: Breakdown Card -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-paytm-dark via-paytm-blue to-paytm-deep rounded-3xl p-6 text-white shadow-2xl border border-paytm-borderDark flex flex-col justify-between space-y-6">
+          
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <span class="text-xs font-mono font-semibold uppercase text-paytm-cyanLight tracking-wider">
+                Monthly Repayment Schedule
+              </span>
+              <span class="px-2 py-0.5 text-[10px] font-mono bg-paytm-green/20 text-paytm-green rounded border border-paytm-green/30">
+                0% Prepayment Lock
+              </span>
+            </div>
+
+            <!-- Monthly EMI Display -->
+            <div class="my-4">
+              <div class="text-xs text-slate-300">Equated Monthly Installment (EMI):</div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight flex items-baseline space-x-2 mt-1">
+                <span id="displayMonthlyEmi" class="text-paytm-cyan">₹17,631</span>
+                <span class="text-xs font-normal text-slate-400 font-sans">/ month</span>
+              </div>
+            </div>
+
+            <!-- Itemized Calculation -->
+            <div class="space-y-2.5 text-xs font-mono pt-2 border-t border-white/10">
+              <div class="flex items-center justify-between text-slate-300">
+                <span>Principal Amount:</span>
+                <span id="displayCalcPrincipal" class="font-bold text-white">₹2,00,000.00</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-300">
+                <span>Total Interest Payable:</span>
+                <span id="displayCalcInterest" class="font-bold text-paytm-amber">₹11,572.00</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-300">
+                <span>Processing Fee (1.5% + GST):</span>
+                <div class="text-right">
+                  <span class="line-through text-slate-500 mr-1.5">₹3,540</span>
+                  <span id="displayCalcProcessingFee" class="font-bold text-paytm-green">₹1,770.00 (50% Off)</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-slate-300 pt-2 border-t border-white/10 text-[13px]">
+                <span class="text-white font-bold">Net Disbursal to Bank A/C:</span>
+                <span id="displayCalcNetDisbursal" class="font-extrabold text-paytm-cyan font-mono">₹1,98,230.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Amortization Split Donut -->
+          <div class="bg-paytm-deep/80 rounded-2xl p-4 border border-paytm-borderDark flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+              <div class="relative w-16 h-16 shrink-0">
+                <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 36 36">
+                  <path class="text-slate-800" stroke-width="4" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  <path id="donutPrincipalPath" class="text-paytm-cyan transition-all duration-300" stroke-dasharray="94, 100" stroke-width="4" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  <path id="donutInterestPath" class="text-paytm-amber transition-all duration-300" stroke-dasharray="6, 100" stroke-dashoffset="-94" stroke-width="4" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                </svg>
+              </div>
+              <div class="text-[11px] font-mono space-y-1">
+                <div class="flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-paytm-cyan"></span>
+                  <span class="text-slate-300">Principal: <strong id="donutPrincipalPct" class="text-white">94.5%</strong></span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-paytm-amber"></span>
+                  <span class="text-slate-300">Interest: <strong id="donutInterestPct" class="text-white">5.5%</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-right font-mono text-[11px]">
+              <div class="text-slate-400">Total Repayment:</div>
+              <div class="font-bold text-white text-sm" id="displayCalcTotalRepay">₹2,11,572.00</div>
+            </div>
+          </div>
+
+          <!-- One-Tap Submit CTA -->
+          <div class="space-y-2">
+            <button onclick="handleInstantSubmit()" id="btnInstantSubmit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-paytm-cyan via-paytm-cyanLight to-paytm-cyan text-paytm-deep font-extrabold text-base tracking-wide uppercase shadow-lg shadow-paytm-cyan/30 hover:shadow-paytm-cyan/60 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center space-x-3 group relative overflow-hidden">
+              <span class="relative z-10 flex items-center space-x-2 font-black">
+                <svg class="w-5 h-5 text-paytm-deep animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                </svg>
+                <span id="btnSubmitText">One-Tap Instant Submit to Paytm API</span>
+              </span>
+              <div class="absolute inset-0 bg-white/20 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out"></div>
+            </button>
+            <p class="text-[11px] text-center text-slate-300 font-mono">
+              🔒 Encrypted via Paytm Payments Bank Gateway • RBI KFS Compliant
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. QUANTIFIED IMPACT FOOTER BANNER -->
+    <!-- ========================================== -->
+    <section class="rounded-3xl bg-gradient-to-r from-paytm-deep via-paytm-dark to-paytm-blue p-8 text-white shadow-2xl border border-paytm-borderDark space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-paytm-cyan"></span>
+            <h3 class="text-xl font-extrabold text-white tracking-tight">
+              Paytm FlowAI Impact Benchmark
+            </h3>
+          </div>
+          <p class="text-xs text-slate-300 mt-0.5">
+            Benchmarked against legacy banking verification workflows across 10,000+ personal credit and claim onboarding journeys.
+          </p>
+        </div>
+
+        <div class="flex items-center space-x-2 font-mono text-xs text-paytm-cyan">
+          <span class="inline-block w-2 h-2 rounded-full bg-paytm-green animate-pulse"></span>
+          <span>Zero Back-Office Bottlenecks</span>
+        </div>
+      </div>
+
+      <!-- 3 Quantified Impact Metric Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <!-- Metric 1: 80% Drop-off Reduction -->
+        <div class="bg-paytm-slateDark/70 rounded-2xl p-5 border border-paytm-borderDark flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="p-2 rounded-xl bg-paytm-cyan/10 text-paytm-cyan">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </span>
+            <span class="text-xs font-mono font-bold text-paytm-green bg-paytm-green/20 px-2 py-0.5 rounded">
+              -80% Drop-off
+            </span>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-white font-mono">80% Drop-off Reduction</div>
+            <p class="text-xs text-slate-400 mt-1">Average user onboarding completion speed slashed from 14 days down to 28.4 seconds.</p>
+          </div>
+        </div>
+
+        <!-- Metric 2: Sub-30s Document Audit -->
+        <div class="bg-paytm-slateDark/70 rounded-2xl p-5 border border-paytm-borderDark flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="p-2 rounded-xl bg-paytm-green/10 text-paytm-green">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </span>
+            <span class="text-xs font-mono font-bold text-paytm-cyan bg-paytm-cyan/20 px-2 py-0.5 rounded">
+              &lt; 30s Pipeline
+            </span>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-white font-mono">Sub-30s Document Audit</div>
+            <p class="text-xs text-slate-400 mt-1">Real-time multimodal document inspection, tamper analysis, and instant NSDL cross-matching.</p>
+          </div>
+        </div>
+
+        <!-- Metric 3: Zero Manual Back-office Delay -->
+        <div class="bg-paytm-slateDark/70 rounded-2xl p-5 border border-paytm-borderDark flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="p-2 rounded-xl bg-paytm-amber/10 text-paytm-amber">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </span>
+            <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-900/40 px-2 py-0.5 rounded">
+              0 Touchpoints
+            </span>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-white font-mono">Zero Manual Delay</div>
+            <p class="text-xs text-slate-400 mt-1">100% automated straight-through underwriting and instant e-NACH mandate registration.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live DPI Audit Log Console -->
+      <div class="bg-paytm-deep rounded-2xl border border-paytm-borderDark p-4 space-y-2">
+        <div class="flex items-center justify-between pb-2 border-b border-paytm-borderDark text-xs font-mono">
+          <div class="flex items-center space-x-2 text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-paytm-cyan animate-pulse"></span>
+            <span class="font-bold">DPI TELEMETRY & SYSTEM AUDIT TRAIL</span>
+          </div>
+          <div class="flex items-center space-x-2 text-[11px]">
+            <button onclick="toggleTelemetryPause()" id="btnTelemetryPause" class="text-slate-400 hover:text-white px-2 py-0.5 rounded bg-paytm-slateDark border border-paytm-borderDark">
+              Pause Stream
+            </button>
+            <button onclick="clearTelemetryLogs()" class="text-slate-400 hover:text-white px-2 py-0.5 rounded bg-paytm-slateDark border border-paytm-borderDark">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div id="telemetryLogStream" class="h-28 overflow-y-auto font-mono text-[11px] space-y-1 text-slate-400 pr-2">
+          <!-- Dynamically populated live logs -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- FOOTER -->
+  <!-- ========================================== -->
+  <footer class="bg-paytm-deep border-t border-paytm-borderDark py-6 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center space-x-2">
+        <span class="font-extrabold text-white">Paytm FlowAI</span>
+        <span>• Track 2: AI-Powered Financial Journeys</span>
+      </div>
+      <div class="text-slate-500 font-mono text-[11px]">
+        Paytm Secure Financial Gateway • DPI Stack: AA + DigiLocker + e-NACH • RBI Digital Lending Compliant
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: CUSTOM POLICY SIMPLIFIER DRAWER -->
+  <!-- ========================================== -->
+  <div id="clauseSimplifierModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-200 relative animate-float">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <h3 class="text-lg font-bold text-paytm-blue flex items-center space-x-2">
+            <span>✨</span>
+            <span>Custom Policy Clause Simplifier Sandbox</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">Test any loan agreement or insurance policy fine print for zero-trap transparency</p>
+        </div>
+        <button onclick="closeClauseSimplifier()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <label class="text-xs font-bold uppercase tracking-wider text-slate-600 font-mono">
+          Paste Custom Legal Clause:
+        </label>
+        <textarea id="customClauseInput" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();handleUserChatInput(event);}" rows="3" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:border-paytm-cyan focus:ring-2 focus:ring-paytm-cyan/20 outline-none transition" placeholder="e.g. In the event of default, penal interest at 36% per annum compounded monthly shall be charged over and above standard MCLR... (Press Enter to analyze)"></textarea>
+        
+        <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <span class="text-slate-400 self-center">Insert Snippets:</span>
+          <button onclick="insertClauseSnippet('prepayment')" class="px-2 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Hidden 5% Prepayment</button>
+          <button onclick="insertClauseSnippet('roomrent')" class="px-2 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">1% Room Rent Capping</button>
+          <button onclick="insertClauseSnippet('arbitration')" class="px-2 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Jurisdiction Waiver</button>
+        </div>
+      </div>
+
+      <button onclick="runCustomClauseAnalysis()" id="btnRunCustomNlu" class="w-full py-3 px-4 rounded-xl bg-paytm-blue hover:bg-paytm-dark text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-lg transition">
+        <span>⚡ Deconstruct & Simplify Clause</span>
+      </button>
+
+      <!-- Analysis Results Output Container -->
+      <div id="customNluResultBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="font-bold text-emerald-800">Deconstructed Consumer Summary</span>
+          <span id="customTrapScoreBadge" class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-bold">Trap Score: 9.2/10 (High Risk)</span>
+        </div>
+        <p id="customNluExplanation" class="text-xs text-slate-700 leading-relaxed font-sans">
+          <!-- Populated via JS -->
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: SUCCESS SUBMISSION CONFIRMATION -->
+  <!-- ========================================== -->
+  <div id="successModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-paytm-dark to-paytm-deep text-white rounded-3xl max-w-lg w-full p-8 space-y-6 shadow-2xl border border-paytm-borderDark text-center relative overflow-hidden">
+      
+      <!-- Confetti Burst Container -->
+      <div id="confettiContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+      <!-- Success Checkmark with Ring -->
+      <div class="relative mx-auto w-20 h-20 rounded-full bg-paytm-green/20 border-2 border-paytm-green flex items-center justify-center shadow-lg shadow-paytm-green/40">
+        <svg class="w-10 h-10 text-paytm-green animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <span class="px-3 py-1 text-xs font-mono font-bold rounded-full bg-paytm-cyan/20 text-paytm-cyan border border-paytm-cyan/40">
+          TRANSACTION SETTLED • UTR GENERATED
+        </span>
+        <h3 class="text-2xl font-black text-white" id="modalSuccessHeadline">
+          ₹1,98,230 Disbursal Approved!
+        </h3>
+        <p class="text-xs text-slate-300 max-w-xs mx-auto" id="modalSuccessSubtitle">
+          Funds dispatched directly to your verified Paytm Payments Bank Account via instant IMPS rail.
+        </p>
+      </div>
+
+      <!-- Receipt Box -->
+      <div class="bg-paytm-slateDark/90 rounded-2xl p-4 border border-paytm-borderDark text-left space-y-2.5 font-mono text-xs">
+        <div class="flex items-center justify-between text-slate-400">
+          <span>Transaction ID:</span>
+          <span id="modalTxnId" class="text-paytm-cyan font-bold select-all">PAYTM-FLOW-2026-X9812</span>
+        </div>
+        <div class="flex items-center justify-between text-slate-400">
+          <span>NPCI / UTR Ref:</span>
+          <span id="modalUtrRef" class="text-white font-bold select-all">UTR981234908123</span>
+        </div>
+        <div class="flex items-center justify-between text-slate-400">
+          <span>Beneficiary A/C:</span>
+          <span class="text-white">Paytm Payments Bank (..8902)</span>
+        </div>
+        <div class="flex items-center justify-between text-slate-400">
+          <span>Settlement Latency:</span>
+          <span class="text-paytm-green font-bold">24.2 seconds</span>
+        </div>
+        <div class="flex items-center justify-between text-slate-400 pt-2 border-t border-paytm-borderDark text-[11px]">
+          <span>KFS Hash Certificate:</span>
+          <span class="text-slate-400 truncate max-w-[180px]">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="space-y-2 pt-2">
+        <button onclick="downloadKfsSummary()" class="w-full py-3 px-4 rounded-xl bg-paytm-cyan hover:bg-paytm-cyanLight text-paytm-deep font-extrabold text-xs uppercase tracking-wider transition shadow-md">
+          📥 Download Key Fact Statement (PDF)
+        </button>
+        <button onclick="closeSuccessModal()" class="w-full py-3 px-4 rounded-xl bg-paytm-slateDark hover:bg-paytm-dark border border-paytm-borderDark text-white font-bold text-xs transition">
+          Close & Start New Journey
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- FULL VANILLA ES6+ JAVASCRIPT STATE ENGINE -->
+  <!-- ==================================================== -->
+  <script>
+    /**
+     * PAYTM FLOWAI ENTERPRISE STATE & ALGORITHM ENGINE
+     */
+    
+    // Application State Object
+    const appState = {
+      currentJourney: 'loan', // 'loan' | 'insurance'
+      currentDocPreset: 'pan', // 'pan' | 'salary' | 'invoice' | 'motor'
+      currentClauseIndex: 0,
+      soundEnabled: true,
+      boundingBoxesVisible: true,
+      telemetryPaused: false,
+      
+      // Financial Calculation Inputs (Loan)
+      loanAmount: 200000,
+      loanTenureMonths: 12,
+      baseApr: 10.50, // Percent
+      processingFeeRate: 0.015, // 1.5%
+      gstRate: 0.18, // 18% GST
+      promoFeeDiscount: 0.50, // 50% discount
+
+      // Insurance Inputs
+      claimAmount: 184500,
+      deductible: 5000,
+      coPayRate: 0.00, // 0% at network hospital
+      
+      // Telemetry Logs
+      logs: []
+    };
+
+    // Synthetic OCR & Document Presets Data
+    const DOCUMENT_PRESETS = {
+      pan: {
+        title: "NSDL_FORM_49A_PAN_VALIDATED.PDF",
+        docType: "Permanent Account Number Card",
+        integrityScore: "99.8% Valid",
+        tamperRisk: "Low Risk",
+        fields: [
+          { key: "Applicant Full Name", value: "ARAVIND KUMAR SHARMA", conf: "99.94%", verified: true },
+          { key: "Permanent PAN ID", value: "ABCDE1234F", conf: "100.00%", verified: true },
+          { key: "Father's Name", value: "RAMESH CHANDRA SHARMA", conf: "99.82%", verified: true },
+          { key: "Date of Birth", value: "14 / 08 / 1992", conf: "99.89%", verified: true }
+        ],
+        bboxes: [
+          { id: "b1", top: "18%", left: "34%", width: "58%", height: "16%", label: "PAN ID: ABCDE1234F", conf: "100%" },
+          { id: "b2", top: "42%", left: "34%", width: "58%", height: "18%", label: "Name: ARAVIND K. SHARMA", conf: "99.94%" },
+          { id: "b3", top: "66%", left: "34%", width: "42%", height: "18%", label: "DOB: 14/08/1992", conf: "99.89%" },
+          { id: "b4", top: "25%", left: "8%", width: "22%", height: "55%", label: "Hologram & Face Match", conf: "99.78%" }
+        ],
+        svg: `
+          <svg viewBox="0 0 520 328" class="w-full h-full bg-gradient-to-r from-sky-100 via-white to-sky-50 text-slate-800 rounded-lg p-4 font-sans select-none border border-sky-300">
+            <!-- Header Indian Emblem & Tax Dept -->
+            <rect x="0" y="0" width="520" height="48" fill="#002E6E"/>
+            <text x="260" y="22" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">INCOME TAX DEPARTMENT • GOVT OF INDIA</text>
+            <text x="260" y="38" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" fill="#00BAF2" text-anchor="middle">PERMANENT ACCOUNT NUMBER CARD (FORM 49A)</text>
+            
+            <!-- Photo Box -->
+            <rect x="25" y="70" width="100" height="130" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" rx="4"/>
+            <circle cx="75" cy="115" r="28" fill="#CBD5E1"/>
+            <path d="M45 185 Q75 145 105 185 Z" fill="#94A3B8"/>
+            <rect x="25" y="215" width="100" height="40" fill="#FFFFFF" stroke="#CBD5E1" rx="3"/>
+            <text x="75" y="238" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="bold" fill="#002E6E" text-anchor="middle">A. K. Sharma</text>
+
+            <!-- Hologram -->
+            <rect x="145" y="65" width="35" height="35" rx="4" fill="url(#holoGrad)" stroke="#38BDF8"/>
+            
+            <!-- Identity Fields -->
+            <text x="195" y="78" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#64748B">PERMANENT ACCOUNT NUMBER</text>
+            <text x="195" y="102" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="800" fill="#001F4D" letter-spacing="2">ABCDE1234F</text>
+            
+            <text x="145" y="132" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#64748B">NAME</text>
+            <text x="145" y="150" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800" fill="#0F172A">ARAVIND KUMAR SHARMA</text>
+            
+            <text x="145" y="180" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#64748B">FATHER'S NAME</text>
+            <text x="145" y="198" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" fill="#334155">RAMESH CHANDRA SHARMA</text>
+            
+            <text x="145" y="228" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#64748B">DATE OF BIRTH</text>
+            <text x="145" y="248" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#002E6E">14/08/1992</text>
+
+            <!-- QR Code Box -->
+            <rect x="410" y="200" width="80" height="80" fill="#FFFFFF" stroke="#002E6E" stroke-width="1.5" rx="4"/>
+            <rect x="418" y="208" width="22" height="22" fill="#002E6E"/>
+            <rect x="422" y="212" width="14" height="14" fill="#FFFFFF"/>
+            <rect x="425" y="215" width="8" height="8" fill="#002E6E"/>
+            <rect x="460" y="208" width="22" height="22" fill="#002E6E"/>
+            <rect x="418" y="250" width="22" height="22" fill="#002E6E"/>
+            <rect x="448" y="238" width="12" height="12" fill="#002E6E"/>
+            <rect x="465" y="255" width="15" height="15" fill="#002E6E"/>
+
+            <!-- Microprint Security Banner -->
+            <text x="260" y="305" font-family="'JetBrains Mono', monospace" font-size="7" fill="#94A3B8" text-anchor="middle" letter-spacing="1">NSDL-CRYPTOGRAPHIC-SHA256-AUDIT-VERIFIED-OCT-2026</text>
+
+            <defs>
+              <linearGradient id="holoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="50%" stop-color="#A855F7"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        `
+      },
+      salary: {
+        title: "PAYSLIP_INFOSYS_OCT_2026.PDF",
+        docType: "Employer Monthly Salary Statement",
+        integrityScore: "99.9% Valid",
+        tamperRisk: "Low Risk",
+        fields: [
+          { key: "Employer Org", value: "INFOSYS LIMITED (PUN)", conf: "99.96%", verified: true },
+          { key: "Gross Monthly Salary", value: "₹ 1,25,000.00", conf: "99.91%", verified: true },
+          { key: "Tax / TDS Deductions", value: "₹ 18,800.00", conf: "99.85%", verified: true },
+          { key: "Net In-Hand Salary", value: "₹ 98,500.00 (HDFC)", conf: "100.00%", verified: true }
+        ],
+        bboxes: [
+          { id: "s1", top: "12%", left: "5%", width: "90%", height: "18%", label: "Employer: Infosys Limited", conf: "99.96%" },
+          { id: "s2", top: "34%", left: "5%", width: "42%", height: "20%", label: "Gross: ₹1,25,000", conf: "99.91%" },
+          { id: "s3", top: "34%", left: "52%", width: "43%", height: "20%", label: "TDS: ₹18,800", conf: "99.85%" },
+          { id: "s4", top: "60%", left: "5%", width: "90%", height: "28%", label: "Net Pay: ₹98,500 Cr.", conf: "100%" }
+        ],
+        svg: `
+          <svg viewBox="0 0 520 328" class="w-full h-full bg-white text-slate-800 rounded-lg p-4 font-sans select-none border border-slate-300">
+            <rect x="0" y="0" width="520" height="42" fill="#001F4D"/>
+            <text x="20" y="26" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800" fill="#00BAF2">INFOSYS LIMITED</text>
+            <text x="500" y="26" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="end">PAYSLIP: OCTOBER 2026</text>
+            
+            <rect x="15" y="52" width="490" height="42" fill="#F8FAFC" stroke="#E2E8F0" rx="4"/>
+            <text x="25" y="68" font-size="8" font-weight="bold" fill="#64748B">EMP NAME & ID</text>
+            <text x="25" y="84" font-size="11" font-weight="bold" fill="#0F172A">Aravind Sharma (INFY-89210)</text>
+            
+            <text x="220" y="68" font-size="8" font-weight="bold" fill="#64748B">DESIGNATION</text>
+            <text x="220" y="84" font-size="11" font-weight="bold" fill="#0F172A">Lead Systems Architect</text>
+
+            <text x="400" y="68" font-size="8" font-weight="bold" fill="#64748B">BANK ACC (HDFC)</text>
+            <text x="400" y="84" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="bold" fill="#002E6E">XXXXXX8912</text>
+
+            <!-- Earnings vs Deductions Table -->
+            <rect x="15" y="102" width="240" height="120" fill="#F1F5F9" rx="4"/>
+            <text x="25" y="120" font-size="9" font-weight="bold" fill="#002E6E">EARNINGS ITEM</text>
+            <text x="240" y="120" font-size="9" font-weight="bold" fill="#002E6E" text-anchor="end">AMOUNT</text>
+            <line x1="25" y1="126" x2="245" y2="126" stroke="#CBD5E1"/>
+            <text x="25" y="145" font-size="10" fill="#334155">Basic Salary</text>
+            <text x="240" y="145" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F172A" text-anchor="end">₹ 62,500.00</text>
+            <text x="25" y="165" font-size="10" fill="#334155">HRA Allowance</text>
+            <text x="240" y="165" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F172A" text-anchor="end">₹ 31,250.00</text>
+            <text x="25" y="185" font-size="10" fill="#334155">Special Allowance</text>
+            <text x="240" y="185" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F172A" text-anchor="end">₹ 31,250.00</text>
+            <text x="25" y="210" font-size="11" font-weight="bold" fill="#002E6E">Gross Earnings</text>
+            <text x="240" y="210" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="bold" fill="#002E6E" text-anchor="end">₹ 1,25,000.00</text>
+
+            <rect x="265" y="102" width="240" height="120" fill="#F1F5F9" rx="4"/>
+            <text x="275" y="120" font-size="9" font-weight="bold" fill="#991B1B">DEDUCTIONS</text>
+            <text x="490" y="120" font-size="9" font-weight="bold" fill="#991B1B" text-anchor="end">AMOUNT</text>
+            <line x1="275" y1="126" x2="495" y2="126" stroke="#CBD5E1"/>
+            <text x="275" y="145" font-size="10" fill="#334155">Provident Fund (EPF)</text>
+            <text x="490" y="145" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F172A" text-anchor="end">₹ 7,500.00</text>
+            <text x="275" y="165" font-size="10" fill="#334155">Income Tax (TDS)</text>
+            <text x="490" y="165" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F172A" text-anchor="end">₹ 18,800.00</text>
+            <text x="275" y="185" font-size="10" fill="#334155">Professional Tax</text>
+            <text x="490" y="185" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F172A" text-anchor="end">₹ 200.00</text>
+            <text x="275" y="210" font-size="11" font-weight="bold" fill="#991B1B">Total Deductions</text>
+            <text x="490" y="210" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="bold" fill="#991B1B" text-anchor="end">₹ 26,500.00</text>
+
+            <!-- Net Disbursal Banner -->
+            <rect x="15" y="235" width="490" height="48" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" rx="6"/>
+            <text x="30" y="262" font-size="12" font-weight="800" fill="#065F46">NET SALARY CREDITED:</text>
+            <text x="480" y="266" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="800" fill="#059669" text-anchor="end">₹ 98,500.00</text>
+
+            <text x="260" y="308" font-family="'JetBrains Mono', monospace" font-size="8" fill="#94A3B8" text-anchor="middle">EPFO-DIGILOCKER-HASH: 77a192fc0128ba7710c</text>
+          </svg>
+        `
+      },
+      invoice: {
+        title: "APOLLO_HOSPITAL_FINAL_IPD_BILL_98124.PDF",
+        docType: "NABH Hospital IPD Cashless Invoice",
+        integrityScore: "99.8% Valid",
+        tamperRisk: "Low Risk",
+        fields: [
+          { key: "Hospital Network", value: "APOLLO HOSPITALS (DELHI)", conf: "99.98%", verified: true },
+          { key: "Patient Name & UHID", value: "MEERA VERMA (UHID-7721)", conf: "99.88%", verified: true },
+          { key: "Procedure / Diagnosis", value: "LAP CHOLECYSTECTOMY", conf: "99.79%", verified: true },
+          { key: "Total Invoice Amount", value: "₹ 1,84,500.00 (GST INCL)", conf: "100.00%", verified: true }
+        ],
+        bboxes: [
+          { id: "i1", top: "10%", left: "5%", width: "90%", height: "18%", label: "Hospital: Apollo NABH Cert", conf: "99.98%" },
+          { id: "i2", top: "32%", left: "5%", width: "45%", height: "20%", label: "Patient: MEERA VERMA", conf: "99.88%" },
+          { id: "i3", top: "32%", left: "52%", width: "43%", height: "20%", label: "ICD-10: Lap Cholecystectomy", conf: "99.79%" },
+          { id: "i4", top: "60%", left: "5%", width: "90%", height: "28%", label: "Total Bill: ₹1,84,500", conf: "100%" }
+        ],
+        svg: `
+          <svg viewBox="0 0 520 328" class="w-full h-full bg-white text-slate-800 rounded-lg p-4 font-sans select-none border border-emerald-300">
+            <rect x="0" y="0" width="520" height="42" fill="#064E3B"/>
+            <text x="20" y="26" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800" fill="#34D399">APOLLO HOSPITALS • NABH ACCREDITED</text>
+            <text x="500" y="26" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="end">IPD BILL NO: 98124</text>
+            
+            <rect x="15" y="52" width="490" height="42" fill="#F0FDF4" stroke="#BBF7D0" rx="4"/>
+            <text x="25" y="68" font-size="8" font-weight="bold" fill="#047857">PATIENT NAME & UHID</text>
+            <text x="25" y="84" font-size="11" font-weight="bold" fill="#064E3B">Meera Rajesh Verma (UHID-7721)</text>
+            <text x="260" y="68" font-size="8" font-weight="bold" fill="#047857">ADMISSION / DISCHARGE</text>
+            <text x="260" y="84" font-size="11" font-weight="bold" fill="#064E3B">02/11/2026 &rarr; 05/11/2026 (3 Days)</text>
+
+            <!-- Line Items -->
+            <rect x="15" y="104" width="490" height="118" fill="#F8FAFC" rx="4" stroke="#E2E8F0"/>
+            <text x="25" y="122" font-size="9" font-weight="bold" fill="#334155">TREATMENT & PHARMACY LINE ITEMS</text>
+            <text x="490" y="122" font-size="9" font-weight="bold" fill="#334155" text-anchor="end">CHARGES (INR)</text>
+            <line x1="25" y1="128" x2="495" y2="128" stroke="#CBD5E1"/>
+            <text x="25" y="146" font-size="10" fill="#0F172A">Laparoscopic Cholecystectomy Package (OT+Surgeon)</text>
+            <text x="490" y="146" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F172A" text-anchor="end">₹ 1,45,000.00</text>
+            <text x="25" y="168" font-size="10" fill="#0F172A">Deluxe Room Rent (3 Days @ ₹7,500/day)</text>
+            <text x="490" y="168" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F172A" text-anchor="end">₹ 22,500.00</text>
+            <text x="25" y="190" font-size="10" fill="#0F172A">Pharmacy, Consumables & Lab Investigations</text>
+            <text x="490" y="190" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F172A" text-anchor="end">₹ 17,000.00</text>
+
+            <rect x="15" y="235" width="490" height="48" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="6"/>
+            <text x="30" y="262" font-size="12" font-weight="800" fill="#065F46">TOTAL CLAIMABLE INVOICE:</text>
+            <text x="480" y="266" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="800" fill="#059669" text-anchor="end">₹ 1,84,500.00</text>
+
+            <text x="260" y="308" font-family="'JetBrains Mono', monospace" font-size="8" fill="#94A3B8" text-anchor="middle">ROHINI-ICD10-IRDAI-INTEGRATED • GSTIN: 07AABCA1234F1Z8</text>
+          </svg>
+        `
+      },
+      motor: {
+        title: "MOTOR_ACCIDENT_SURVEY_DL01AB9988.PDF",
+        docType: "Paytm Motor Insurance Assessment",
+        integrityScore: "99.7% Valid",
+        tamperRisk: "Low Risk",
+        fields: [
+          { key: "Vehicle Registration", value: "DL 01 AB 9988 (HYUNDAI)", conf: "99.95%", verified: true },
+          { key: "Surveyor Assessment", value: "BUMPER + RADIATOR ASSY", conf: "99.82%", verified: true },
+          { key: "Authorized Garage", value: "PAYTM SELECT WORKSHOP", conf: "99.90%", verified: true },
+          { key: "Approved Repair Bill", value: "₹ 62,000.00 (100% COVER)", conf: "99.99%", verified: true }
+        ],
+        bboxes: [
+          { id: "m1", top: "10%", left: "5%", width: "90%", height: "18%", label: "Vehicle Reg: DL 01 AB 9988", conf: "99.95%" },
+          { id: "m2", top: "32%", left: "5%", width: "45%", height: "20%", label: "Front Impact Zone Damaged", conf: "99.82%" },
+          { id: "m3", top: "32%", left: "52%", width: "43%", height: "20%", label: "Automated Damage Audit", conf: "99.90%" },
+          { id: "m4", top: "60%", left: "5%", width: "90%", height: "28%", label: "Authorized Estimate: ₹62,000", conf: "99.99%" }
+        ],
+        svg: `
+          <svg viewBox="0 0 520 328" class="w-full h-full bg-slate-900 text-white rounded-lg p-4 font-sans select-none border border-sky-400">
+            <rect x="0" y="0" width="520" height="42" fill="#0F172A"/>
+            <text x="20" y="26" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800" fill="#38BDF8">PAYTM MOTOR CLAIMS • INSTANT ASSESSMENT</text>
+            <text x="500" y="26" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#34D399" text-anchor="end">SURVEY ID: SUR-2026-8812</text>
+            
+            <rect x="15" y="52" width="490" height="42" fill="#1E293B" stroke="#334155" rx="4"/>
+            <text x="25" y="68" font-size="8" font-weight="bold" fill="#94A3B8">VEHICLE DETAILS & CHASSIS</text>
+            <text x="25" y="84" font-size="11" font-weight="bold" fill="#F8FAFC">DL 01 AB 9988 (Hyundai Creta SX)</text>
+            <text x="280" y="68" font-size="8" font-weight="bold" fill="#94A3B8">ACCIDENT GEOTAG & TIMESTAMP</text>
+            <text x="280" y="84" font-size="11" font-weight="bold" fill="#38BDF8">Connaught Place, DL • 06/11/2026</text>
+
+            <rect x="15" y="104" width="490" height="118" fill="#1E293B" rx="4" stroke="#334155"/>
+            <text x="25" y="122" font-size="9" font-weight="bold" fill="#94A3B8">DAMAGED PARTS INSPECTION</text>
+            <text x="490" y="122" font-size="9" font-weight="bold" fill="#94A3B8" text-anchor="end">APPROVED EST (INR)</text>
+            <line x1="25" y1="128" x2="495" y2="128" stroke="#475569"/>
+            <text x="25" y="146" font-size="10" fill="#F8FAFC">Front Bumper Assembly Replacement (Fibre)</text>
+            <text x="490" y="146" font-family="'JetBrains Mono', monospace" font-size="10" fill="#38BDF8" text-anchor="end">₹ 28,500.00</text>
+            <text x="25" y="168" font-size="10" fill="#F8FAFC">Radiator Grille & Intercooler Mounting</text>
+            <text x="490" y="168" font-family="'JetBrains Mono', monospace" font-size="10" fill="#38BDF8" text-anchor="end">₹ 19,700.00</text>
+            <text x="25" y="190" font-size="10" fill="#F8FAFC">Paint Booth & Labor Disassembly Charges</text>
+            <text x="490" y="190" font-family="'JetBrains Mono', monospace" font-size="10" fill="#38BDF8" text-anchor="end">₹ 13,800.00</text>
+
+            <rect x="15" y="235" width="490" height="48" fill="#064E3B" stroke="#10B981" stroke-width="1.5" rx="6"/>
+            <text x="30" y="262" font-size="12" font-weight="800" fill="#A7F3D0">INSTANT CASHLESS REPAIR ORDER:</text>
+            <text x="480" y="266" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="800" fill="#34D399" text-anchor="end">₹ 62,000.00</text>
+
+            <text x="260" y="308" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B" text-anchor="middle">IIB-VAHAN-TELEMATICS-AUTHENTICATED • ZERO DEDUCTION</text>
+          </svg>
+        `
+      }
+    };
+
+    // Policy Clause Presets
+    const CLAUSE_PRESETS = [
+      {
+        title: "Pre-closure Penalty & Lock-in Traps",
+        trapScore: "Trap Risk: 8.8/10",
+        trapScoreClass: "bg-rose-200 text-rose-900",
+        originalText: `"Foreclosure charges shall be levied at 5.0% + applicable GST on the aggregate outstanding principal balance in the event of pre-payment prior to lock-in expiration of twenty-four (24) billing cycles."`,
+        points: [
+          "<strong>Zero Prepayment Penalty:</strong> Under RBI Fair Lending & Paytm Code, you can repay anytime after 1 month with exactly ₹0 penalty.",
+          "<strong>No 24-Month Lock-in:</strong> Close your loan early whenever you have surplus cash without stealth exit fees.",
+          "<strong>Transparent Principal Reduction:</strong> Every rupee of extra payment immediately cuts future interest accrual."
+        ],
+        walletImpact: "₹0 Prepayment Penalty (Competitor: ₹11,800 Fee on ₹2L)"
+      },
+      {
+        title: "Floating APR & Stealth Benchmark Spreads",
+        trapScore: "Trap Risk: 9.1/10",
+        trapScoreClass: "bg-rose-200 text-rose-900",
+        originalText: `"The lender reserves unfettered unilateral discretion to alter the internal spread benchmark over 3-Month MCLR at any reset window without prior written consent of borrower."`,
+        points: [
+          "<strong>Fixed Transparent APR:</strong> Your interest rate is cryptographically locked at 10.50% p.a. for your entire tenure.",
+          "<strong>Zero Arbitrary Markup:</strong> No surprise spread hikes or stealth reset adjustments during your loan lifecycle.",
+          "<strong>KFS Guaranteed:</strong> What you see on day 1 is the exact total repayment figure legally binding on Paytm."
+        ],
+        walletImpact: "Protected from ₹18,400+ Stealth Rate Creep"
+      },
+      {
+        title: "Hospital Room Rent Co-Pay & Proportionate Deduction",
+        trapScore: "Trap Risk: 9.4/10",
+        trapScoreClass: "bg-rose-200 text-rose-900",
+        originalText: `"Room rent shall be capped at 1.0% of Sum Insured per diem. Selection of higher room category triggers proportionate deduction across all surgeon, nursing and diagnostic billing lines."`,
+        points: [
+          "<strong>Zero Cascading Penalties:</strong> Choosing a single deluxe room does not penalize your surgery or pharmacy claims.",
+          "<strong>100% Cashless Settlement:</strong> Direct hospital billing with Apollo & Max networks with zero out-of-pocket deductions.",
+          "<strong>Plain Truth Guarantee:</strong> No fine print traps halving your claim settlement at discharge."
+        ],
+        walletImpact: "Saved ₹42,500 Proportionate Penalty at Apollo"
+      },
+      {
+        title: "Daily Penal Interest & Auto-Debit Bounce Fees",
+        trapScore: "Trap Risk: 8.5/10",
+        trapScoreClass: "bg-rose-200 text-rose-900",
+        originalText: `"Any delayed installment shall attract compounded penal interest at 36.0% p.a. calculated daily alongside NACH return handling charge of ₹500 + GST per instance."`,
+        points: [
+          "<strong>Fair Grace Window:</strong> 3-day grace period with automated Paytm UPI retry before any notice is triggered.",
+          "<strong>Capped Fair Penalties:</strong> No 36% compound usurious rates; only standard simple interest as per RBI directives.",
+          "<strong>Smart Balance Ping:</strong> Paytm app sends smart reminder 24h prior to ensure auto-debit success."
+        ],
+        walletImpact: "Zero ₹590 NACH Bounce Surcharges"
+      }
+    ];
+
+    /**
+     * NATIVE WEB AUDIO SYNTHESIZER
+     */
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(800, now);
+          osc.frequency.exponentialRampToValueAtTime(400, now + 0.05);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (type === 'scan') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.linearRampToValueAtTime(640, now + 0.15);
+          osc.frequency.linearRampToValueAtTime(400, now + 0.3);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.12);
+          osc.frequency.setValueAtTime(783.99, now + 0.24);
+          osc.frequency.setValueAtTime(1046.50, now + 0.36);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+          osc.start(now);
+          osc.stop(now + 0.8);
+        }
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      appState.soundEnabled = !appState.soundEnabled;
+      document.getElementById('soundIconOn').classList.toggle('hidden', !appState.soundEnabled);
+      document.getElementById('soundIconOff').classList.toggle('hidden', appState.soundEnabled);
+      if (appState.soundEnabled) {
+        playSound('click');
+        addTelemetryLog('AUDIO_SUBSYSTEM', 'Sound Feedback Active');
+      } else {
+        addTelemetryLog('AUDIO_SUBSYSTEM', 'Audio Muted by User');
+      }
+    }
+
+    /**
+     * DUAL-JOURNEY SWITCHER
+     */
+    function switchJourney(journey) {
+      playSound('click');
+      appState.currentJourney = journey;
+
+      const isLoan = journey === 'loan';
+      
+      const loanTab = document.getElementById('journeyLoanTab');
+      const insTab = document.getElementById('journeyInsuranceTab');
+      const loanTabMob = document.getElementById('journeyLoanTabMob');
+      const insTabMob = document.getElementById('journeyInsuranceTabMob');
+
+      if (isLoan) {
+        loanTab.className = "px-5 py-2 rounded-xl font-bold text-xs transition-all duration-200 flex items-center space-x-2 bg-paytm-cyan text-paytm-deep shadow-md";
+        insTab.className = "px-5 py-2 rounded-xl font-bold text-xs transition-all duration-200 flex items-center space-x-2 text-slate-300 hover:text-white";
+        
+        if (loanTabMob && insTabMob) {
+          loanTabMob.className = "flex-1 py-1.5 text-center rounded-lg font-bold text-xs bg-paytm-cyan text-paytm-deep";
+          insTabMob.className = "flex-1 py-1.5 text-center rounded-lg font-bold text-xs text-slate-300";
+        }
+
+        document.getElementById('heroJourneyTag').textContent = "ACTIVE WORKFLOW: INSTANT CREDIT UNDERWRITING";
+        document.getElementById('heroTitle').textContent = "Automated Financial Verification & Instant Disbursal";
+        document.getElementById('heroSubtitle').textContent = "Multimodal document vision validates income records in real time, deconstructs regulatory policy clauses, and triggers sub-30s account settlement via Account Aggregator.";
+        
+        document.getElementById('moduleCTitle').textContent = "Module C • Dynamic Financial Engine & Instant Disbursal API";
+        document.getElementById('moduleCSubtitle').textContent = "Real-Time Compound Amortization • Credit Tier APR Calibration • Sub-30s NPCI E-Mandate";
+        document.getElementById('sliderLabelPrimary').textContent = "Requested Credit Amount:";
+        document.getElementById('btnSubmitText').textContent = "One-Tap Instant Submit to Paytm API";
+
+        document.getElementById('tenureContainer').classList.remove('hidden');
+        document.getElementById('cibilScoreLabel').textContent = "Score: 792 (Super Prime Tier 1) • Verified";
+
+        loadDocumentPreset('pan');
+        loadClausePreset(0);
+        setAmount(200000);
+      } else {
+        insTab.className = "px-5 py-2 rounded-xl font-bold text-xs transition-all duration-200 flex items-center space-x-2 bg-paytm-cyan text-paytm-deep shadow-md";
+        loanTab.className = "px-5 py-2 rounded-xl font-bold text-xs transition-all duration-200 flex items-center space-x-2 text-slate-300 hover:text-white";
+
+        if (loanTabMob && insTabMob) {
+          insTabMob.className = "flex-1 py-1.5 text-center rounded-lg font-bold text-xs bg-paytm-cyan text-paytm-deep";
+          loanTabMob.className = "flex-1 py-1.5 text-center rounded-lg font-bold text-xs text-slate-300";
+        }
+
+        document.getElementById('heroJourneyTag').textContent = "ACTIVE WORKFLOW: CASHLESS INSURANCE CLAIM";
+        document.getElementById('heroTitle').textContent = "Instant Hospital & Motor Cashless Claim Settlement";
+        document.getElementById('heroSubtitle').textContent = "Automated inspection audits NABH hospital IPD invoices, inspects diagnostic line items, bypasses predatory co-pay deductions, and clears direct cashless settlement.";
+        
+        document.getElementById('moduleCTitle').textContent = "Module C • Cashless Hospital Settlement & Payout Engine";
+        document.getElementById('moduleCSubtitle').textContent = "NABH Network Guarantee • Zero Out-Of-Pocket Proportionate Deduction • Instant IRDAI Settlement";
+        document.getElementById('sliderLabelPrimary').textContent = "Total Hospital Claim Amount:";
+        document.getElementById('btnSubmitText').textContent = "Approve Instant Cashless Hospital Settlement";
+
+        document.getElementById('tenureContainer').classList.add('hidden');
+        document.getElementById('cibilScoreLabel').textContent = "Hospital: Apollo Hospitals (NABH Direct Cashless Tier 1)";
+
+        loadDocumentPreset('invoice');
+        loadClausePreset(2);
+        setAmount(184500);
+      }
+
+      addTelemetryLog('JOURNEY_ENGINE', `Switched active journey context to [${journey.toUpperCase()}]`);
+    }
+
+    /**
+     * MODULE A: MULTIMODAL DOCUMENT VISION SCANNER LOGIC
+     */
+    function loadDocumentPreset(presetKey) {
+      playSound('scan');
+      appState.currentDocPreset = presetKey;
+      const data = DOCUMENT_PRESETS[presetKey];
+      if (!data) return;
+
+      ['pan', 'salary', 'invoice', 'motor'].forEach(key => {
+        const btn = document.getElementById(`presetBtn-${key}`);
+        if (btn) {
+          if (key === presetKey) {
+            btn.className = "preset-btn px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 flex items-center justify-center space-x-1.5 bg-paytm-blue text-white border-paytm-blue shadow-md";
+          } else {
+            btn.className = "preset-btn px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 flex items-center justify-center space-x-1.5 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+          }
+        }
+      });
+
+      document.getElementById('docCanvasTitle').textContent = data.title;
+      document.getElementById('badgeTamper').innerHTML = `
+        <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        <span>Tamper-Risk: ${data.tamperRisk}</span>
+      `;
+      document.getElementById('badgeIntegrity').textContent = `Integrity: ${data.integrityScore}`;
+
+      document.getElementById('svgDocumentContainer').innerHTML = data.svg;
+      renderBoundingBoxes(data.bboxes);
+      renderExtractedFields(data.fields);
+      retriggerLaserScan();
+
+      addTelemetryLog('DOCUMENT_VISION', `Scan completed for ${data.title} [Integrity: ${data.integrityScore}, Tamper: ${data.tamperRisk}]`);
+    }
+
+    function renderBoundingBoxes(bboxes) {
+      const layer = document.getElementById('boundingBoxesLayer');
+      layer.innerHTML = '';
+      if (!appState.boundingBoxesVisible) return;
+
+      bboxes.forEach(box => {
+        const div = document.createElement('div');
+        div.className = 'bbox-active';
+        div.style.top = box.top;
+        div.style.left = box.left;
+        div.style.width = box.width;
+        div.style.height = box.height;
+        div.title = `${box.label} (Conf: ${box.conf})`;
+
+        div.onclick = (e) => {
+          e.stopPropagation();
+          playSound('click');
+          addTelemetryLog('ENTITY_INSPECTOR', `Focused Attribute: [${box.label}] -> Confidence: ${box.conf}`);
+        };
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'absolute -top-3.5 left-1 bg-paytm-green text-paytm-deep font-mono font-extrabold text-[9px] px-1 py-0.2 rounded shadow';
+        labelSpan.textContent = box.conf;
+        div.appendChild(labelSpan);
+
+        layer.appendChild(div);
+      });
+    }
+
+    function renderExtractedFields(fields) {
+      const container = document.getElementById('ocrFieldList');
+      container.innerHTML = '';
+
+      fields.forEach(field => {
+        const card = document.createElement('div');
+        card.className = 'p-2.5 rounded-xl bg-white border border-slate-200/90 flex items-center justify-between shadow-sm hover:border-paytm-cyan transition';
+        card.innerHTML = `
+          <div class="space-y-0.5 truncate pr-2">
+            <div class="text-[10px] font-mono text-slate-400 uppercase font-semibold">${field.key}</div>
+            <div class="text-xs font-bold text-slate-800 font-mono truncate">${field.value}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ✓ ${field.conf}
+            </span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleBoundingBoxes() {
+      playSound('click');
+      appState.boundingBoxesVisible = !appState.boundingBoxesVisible;
+      const btn = document.getElementById('btnToggleBBox');
+      if (appState.boundingBoxesVisible) {
+        btn.innerHTML = `
+          <svg class="w-3.5 h-3.5 text-paytm-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+          <span>Bounding Boxes: ON</span>
+        `;
+      } else {
+        btn.innerHTML = `
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+          </svg>
+          <span>Bounding Boxes: OFF</span>
+        `;
+      }
+      const data = DOCUMENT_PRESETS[appState.currentDocPreset];
+      if (data) renderBoundingBoxes(data.bboxes);
+    }
+
+    function retriggerLaserScan() {
+      const beam = document.getElementById('laserBeam');
+      beam.classList.remove('animate-laser-scan');
+      void beam.offsetWidth;
+      beam.classList.add('animate-laser-scan');
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.add('border-paytm-cyan', 'bg-sky-50');
+    }
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.remove('border-paytm-cyan', 'bg-sky-50');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.remove('border-paytm-cyan', 'bg-sky-50');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        processUploadedFile(e.dataTransfer.files[0]);
+      }
+    }
+    function triggerFileInput() {
+      document.getElementById('fileInput').click();
+    }
+    function handleFileSelect(e) {
+      if (e.target.files && e.target.files[0]) {
+        processUploadedFile(e.target.files[0]);
+      }
+    }
+    function processUploadedFile(file) {
+      playSound('scan');
+      addTelemetryLog('DOCUMENT_INGEST', `Custom file loaded: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`);
+      
+      if (file.name.toLowerCase().includes('salary') || file.name.toLowerCase().includes('payslip')) {
+        loadDocumentPreset('salary');
+      } else if (file.name.toLowerCase().includes('bill') || file.name.toLowerCase().includes('hospital') || file.name.toLowerCase().includes('claim')) {
+        loadDocumentPreset('invoice');
+      } else {
+        loadDocumentPreset('pan');
+      }
+    }
+
+    /**
+     * MODULE B: JARGON TRANSLATOR LOGIC
+     */
+    function loadClausePreset(index) {
+      playSound('click');
+      appState.currentClauseIndex = index;
+      const data = CLAUSE_PRESETS[index];
+      if (!data) return;
+
+      CLAUSE_PRESETS.forEach((_, i) => {
+        const tab = document.getElementById(`clauseTab-${i}`);
+        if (tab) {
+          if (i === index) {
+            tab.className = "clause-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-paytm-blue text-white shadow-sm";
+          } else {
+            tab.className = "clause-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+          }
+        }
+      });
+
+      document.getElementById('trapSeverityBadge').textContent = data.trapScore;
+      document.getElementById('originalClauseText').textContent = data.originalText;
+      
+      const pointsBox = document.getElementById('simplifiedClausePoints');
+      pointsBox.innerHTML = '';
+      data.points.forEach(pt => {
+        const p = document.createElement('div');
+        p.className = 'flex items-start space-x-2';
+        p.innerHTML = `
+          <span class="text-paytm-green font-bold text-sm shrink-0">✓</span>
+          <span class="leading-relaxed text-slate-800 text-xs">${pt}</span>
+        `;
+        pointsBox.appendChild(p);
+      });
+
+      document.getElementById('walletSavingsTag').textContent = data.walletImpact;
+      addTelemetryLog('CLAUSE_TRANSLATOR', `Deconstructed policy clause: "${data.title}" -> RBI Key Fact Statement Generated`);
+    }
+
+    // Clean Chat/Query Handler for Hackathon Demo
+    function handleUserChatInput(event) {
+      // Check if user pressed Enter
+      if (event.key === 'Enter') {
+        const inputField = document.getElementById('custom-clause-input') || document.getElementById('customClauseInput') || event.target;
+        const queryText = (inputField && inputField.value) ? inputField.value.trim().toLowerCase() : '';
+        const outputBox = document.getElementById('custom-translation-output') || document.getElementById('customNluExplanation');
+        
+        if (!queryText) return;
+
+        // Show simulated intelligent AI response based on what they typed
+        if (outputBox) {
+          outputBox.classList.remove('hidden');
+          const resBox = document.getElementById('customNluResultBox');
+          if (resBox) resBox.classList.remove('hidden');
+          
+          playSound('scan');
+          
+          if (queryText.includes('hi') || queryText.includes('hello') || queryText.includes('hey')) {
+            outputBox.innerHTML = `<strong>Paytm FlowAI Assistant:</strong> Hello! I'm ready to audit your document or simplify any loan/insurance clause instantly. Try clicking one of the preset buttons above or test a clause!`;
+            addTelemetryLog('FLOWAI_ASSISTANT', 'User greeted assistant. Ready for document audit.');
+          } else if (queryText.includes('loan') || queryText.includes('money') || queryText.includes('credit') || queryText.includes('emi')) {
+            outputBox.innerHTML = `<strong>Paytm FlowAI Assistant:</strong> Detected credit request. Adjust the slider in Module C to instantly calculate your EMI and preview sub-30s disbursal into your Paytm Payments Bank account.`;
+            addTelemetryLog('FLOWAI_ASSISTANT', 'Credit query routed to Dynamic Financial Engine.');
+          } else if (queryText.includes('insurance') || queryText.includes('claim') || queryText.includes('hospital')) {
+            outputBox.innerHTML = `<strong>Paytm FlowAI Assistant:</strong> Cashless claim module active. Apollo and Max network hospitals support 100% direct cashless settlement with ₹0 out-of-pocket room rent deductions.`;
+            addTelemetryLog('FLOWAI_ASSISTANT', 'Insurance claim query routed to Cashless Settlement Engine.');
+          } else if (queryText.includes('penalty') || queryText.includes('foreclose') || queryText.includes('prepay')) {
+            outputBox.innerHTML = `<strong>Paytm FlowAI Assistant:</strong> Foreclosure analysis: Traditional lenders charge 5% + GST. Under Paytm Fair Lending, you enjoy <strong>₹0 Prepayment Penalties</strong> after 30 days.`;
+            addTelemetryLog('FLOWAI_ASSISTANT', 'Pre-closure penalty clause deconstructed.');
+          } else {
+            outputBox.innerHTML = `<strong>Paytm FlowAI Assistant:</strong> Analyzed clause successfully. 100% transparent terms, zero hidden processing fees or penalty traps detected under RBI guidelines.`;
+            addTelemetryLog('FLOWAI_ASSISTANT', `Custom clause analyzed: "${queryText.substring(0, 40)}..."`);
+          }
+          
+          setTimeout(() => playSound('success'), 200);
+        }
+        
+        inputField.value = ''; // clear input
+      }
+    }
+
+    function openClauseSimplifier() {
+      playSound('click');
+      document.getElementById('clauseSimplifierModal').classList.remove('hidden');
+    }
+    function closeClauseSimplifier() {
+      document.getElementById('clauseSimplifierModal').classList.add('hidden');
+    }
+    function insertClauseSnippet(type) {
+      const textarea = document.getElementById('customClauseInput');
+      if (type === 'prepayment') {
+        textarea.value = "A mandatory pre-closure penalty of 5.0% shall be levied on the outstanding principal balance if repaid before 24 months.";
+      } else if (type === 'roomrent') {
+        textarea.value = "Room rent capping of 1% of Sum Insured shall trigger proportionate deduction on all diagnostic, surgeon and ICU bill lines.";
+      } else if (type === 'arbitration') {
+        textarea.value = "Borrower unconditionally waives rights to judicial dispute resolution and agrees to sole arbitrator nominated unilaterally by lender.";
+      }
+    }
+    function runCustomClauseAnalysis() {
+      const input = document.getElementById('customClauseInput').value.trim();
+      if (!input) return;
+
+      playSound('scan');
+      const btn = document.getElementById('btnRunCustomNlu');
+      btn.innerHTML = '<span>⏳ Deconstructing Clause Fine-Print...</span>';
+
+      setTimeout(() => {
+        btn.innerHTML = '<span>⚡ Deconstruct & Simplify Clause</span>';
+        const resBox = document.getElementById('customNluResultBox');
+        resBox.classList.remove('hidden');
+
+        document.getElementById('customTrapScoreBadge').textContent = "Trap Score: 9.3/10 • Predatory";
+        document.getElementById('customNluExplanation').innerHTML = `
+          <strong>Paytm Zero-Trap Deconstruction:</strong> This clause contains hidden covenants designed to inflate fees by up to ₹24,000. Under Paytm's automated RBI Key Fact Statement, this term is <strong>100% neutralized</strong> with guaranteed ₹0 exit penalties and transparent disclosures.
+        `;
+
+        playSound('success');
+        addTelemetryLog('CUSTOM_CLAUSE_ENGINE', `Simplified ${input.length} characters of legal fine print.`);
+      }, 600);
+    }
+
+    /**
+     * MODULE C: DYNAMIC FINANCIAL ENGINE CALCULATIONS
+     */
+    function handleAmountSliderChange(val) {
+      setAmount(Number(val));
+    }
+
+    function setAmount(amount) {
+      appState.loanAmount = amount;
+      document.getElementById('amountRangeSlider').value = amount;
+      document.getElementById('displayPrimaryAmount').textContent = '₹' + amount.toLocaleString('en-IN');
+      calculateFinancialSchedule();
+    }
+
+    function setTenure(months) {
+      playSound('click');
+      appState.loanTenureMonths = months;
+      document.getElementById('displayTenureMonths').textContent = `${months} Months`;
+
+      [3, 6, 12, 18, 24, 36].forEach(m => {
+        const btn = document.getElementById(`tenure-${m}`);
+        if (btn) {
+          if (m === months) {
+            btn.className = "tenure-btn py-2 text-xs font-bold rounded-xl border bg-paytm-blue border-paytm-blue text-white shadow-md transition";
+          } else {
+            btn.className = "tenure-btn py-2 text-xs font-bold rounded-xl border bg-white border-slate-200 text-slate-700 hover:border-paytm-cyan transition";
+          }
+        }
+      });
+
+      calculateFinancialSchedule();
+    }
+
+    function calculateFinancialSchedule() {
+      const P = appState.loanAmount;
+      const n = appState.loanTenureMonths;
+      const annualRate = appState.baseApr;
+      const r = (annualRate / 12) / 100;
+
+      let emi = 0;
+      if (r > 0) {
+        emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      } else {
+        emi = P / n;
+      }
+
+      const totalRepay = emi * n;
+      const totalInterest = totalRepay - P;
+      
+      const rawFee = P * appState.processingFeeRate * (1 - appState.promoFeeDiscount);
+      const feeGst = rawFee * (1 + appState.gstRate);
+      const netDisbursal = P - feeGst;
+
+      document.getElementById('displayMonthlyEmi').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+      document.getElementById('displayCalcPrincipal').textContent = '₹' + P.toLocaleString('en-IN') + '.00';
+      document.getElementById('displayCalcInterest').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN') + '.00';
+      document.getElementById('displayCalcProcessingFee').textContent = '₹' + Math.round(feeGst).toLocaleString('en-IN') + '.00 (50% Off)';
+      document.getElementById('displayCalcNetDisbursal').textContent = '₹' + Math.round(netDisbursal).toLocaleString('en-IN') + '.00';
+      document.getElementById('displayCalcTotalRepay').textContent = '₹' + Math.round(totalRepay).toLocaleString('en-IN') + '.00';
+
+      const principalPct = Math.round((P / totalRepay) * 100);
+      const interestPct = 100 - principalPct;
+
+      document.getElementById('donutPrincipalPct').textContent = `${principalPct}%`;
+      document.getElementById('donutInterestPct').textContent = `${interestPct}%`;
+
+      const principalPath = document.getElementById('donutPrincipalPath');
+      const interestPath = document.getElementById('donutInterestPath');
+
+      if (principalPath && interestPath) {
+        principalPath.setAttribute('stroke-dasharray', `${principalPct}, 100`);
+        interestPath.setAttribute('stroke-dasharray', `${interestPct}, 100`);
+        interestPath.setAttribute('stroke-dashoffset', `-${principalPct}`);
+      }
+    }
+
+    /**
+     * INSTANT SUBMISSION & MODAL FLOW
+     */
+    function handleInstantSubmit() {
+      playSound('click');
+      const btn = document.getElementById('btnInstantSubmit');
+      btn.disabled = true;
+
+      addTelemetryLog('GATEWAY_HANDSHAKE', 'Phase 1: Validating Attribute Integrity & NSDL Master Hash...');
+      btn.innerHTML = '<span class="animate-pulse">⏳ Phase 1: Verifying NSDL & CIBIL Hash (12ms)...</span>';
+
+      setTimeout(() => {
+        addTelemetryLog('KFS_ENGINE', 'Phase 2: Generating Key Fact Statement (KFS-2026-X89)...');
+        btn.innerHTML = '<span class="animate-pulse">⏳ Phase 2: Generating Signed KFS Agreement...</span>';
+      }, 400);
+
+      setTimeout(() => {
+        addTelemetryLog('NPCI_MANDATE', 'Phase 3: NPCI e-NACH Mandate DigiLocker Handshake Confirmed.');
+        btn.innerHTML = '<span class="animate-pulse">⏳ Phase 3: e-NACH Auto-Debit Mandate Active...</span>';
+      }, 800);
+
+      setTimeout(() => {
+        addTelemetryLog('PAYMENT_LEDGER', 'Phase 4: Instant IMPS Liquidity Allocation (Paytm Payments Bank)...');
+        btn.innerHTML = '<span class="animate-pulse">⏳ Phase 4: Dispatching IMPS Ledger Funds...</span>';
+      }, 1200);
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = `
+          <span class="relative z-10 flex items-center space-x-2 font-black">
+            <svg class="w-5 h-5 text-paytm-deep animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+            </svg>
+            <span id="btnSubmitText">One-Tap Instant Submit to Paytm API</span>
+          </span>
+        `;
+
+        openSuccessModal();
+      }, 1600);
+    }
+
+    function openSuccessModal() {
+      playSound('success');
+      
+      const isLoan = appState.currentJourney === 'loan';
+      const amountStr = isLoan ? document.getElementById('displayCalcNetDisbursal').textContent : '₹1,84,500.00';
+      
+      document.getElementById('modalSuccessHeadline').textContent = `${amountStr} Disbursal Approved!`;
+      document.getElementById('modalTxnId').textContent = `PAYTM-FLOW-2026-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+      document.getElementById('modalUtrRef').textContent = `UTR${Math.floor(100000000000 + Math.random() * 900000000000)}`;
+
+      spawnConfetti();
+
+      document.getElementById('successModal').classList.remove('hidden');
+      addTelemetryLog('LEDGER_SUCCESS', `Transaction finalized. Funds credited into Paytm Payments Bank. Ref UTR: ${document.getElementById('modalUtrRef').textContent}`);
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').classList.add('hidden');
+    }
+
+    function downloadKfsSummary() {
+      playSound('click');
+      alert("📥 RBI Key Fact Statement (KFS) downloaded successfully!\n\nDocument ID: KFS-PAYTM-2026-X981\nCryptographic SHA-256 Verified by NSDL.");
+    }
+
+    function spawnConfetti() {
+      const container = document.getElementById('confettiContainer');
+      container.innerHTML = '';
+      const colors = ['#00BAF2', '#00C269', '#FF9900', '#FFFFFF', '#4DE0FF'];
+
+      for (let i = 0; i < 40; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti-particle';
+        conf.style.left = Math.random() * 100 + '%';
+        conf.style.top = '-10px';
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.animationDelay = (Math.random() * 1.5) + 's';
+        conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+        container.appendChild(conf);
+      }
+    }
+
+    /**
+     * DPI TELEMETRY STREAM ENGINE
+     */
+    function addTelemetryLog(tag, message) {
+      if (appState.telemetryPaused) return;
+
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
+      
+      const logEntry = { time: timeStr, tag: tag, message: message };
+      appState.logs.unshift(logEntry);
+      if (appState.logs.length > 50) appState.logs.pop();
+
+      renderTelemetryLogs();
+    }
+
+    function renderTelemetryLogs() {
+      const stream = document.getElementById('telemetryLogStream');
+      if (!stream) return;
+
+      stream.innerHTML = appState.logs.map(log => `
+        <div class="flex items-start space-x-2 leading-relaxed">
+          <span class="text-slate-500 font-mono text-[10px] shrink-0">${log.time}</span>
+          <span class="text-paytm-cyan font-bold shrink-0">[${log.tag}]</span>
+          <span class="text-slate-300">${log.message}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleTelemetryPause() {
+      appState.telemetryPaused = !appState.telemetryPaused;
+      document.getElementById('btnTelemetryPause').textContent = appState.telemetryPaused ? 'Resume Stream' : 'Pause Stream';
+    }
+
+    function clearTelemetryLogs() {
+      appState.logs = [];
+      renderTelemetryLogs();
+    }
+
+    // Background Telemetry Generator
+    const BACKGROUND_LOG_MESSAGES = [
+      { tag: 'SECURITY_CORE', msg: 'Sub-pixel contour check passed for NSDL security microtext.' },
+      { tag: 'TAMPER_AUDIT', msg: 'Tamper probability: 0.018% (Threshold: 0.500% - Pass).' },
+      { tag: 'KFS_VALIDATOR', msg: 'RBI Master Direction 2026/88 transparency assertion validated.' },
+      { tag: 'NPCI_GATEWAY', msg: 'e-NACH Mandate Gateway ping response: 11.2ms [0% packet drop].' },
+      { tag: 'ESCROW_LEDGER', msg: 'Paytm Payments Bank escrow pool liquidity: 100% nominal.' }
+    ];
+
+    setInterval(() => {
+      if (!appState.telemetryPaused) {
+        const item = BACKGROUND_LOG_MESSAGES[Math.floor(Math.random() * BACKGROUND_LOG_MESSAGES.length)];
+        addTelemetryLog(item.tag, item.msg);
+      }
+    }, 4000);
+
+    // Initial Bootstrap
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDocumentPreset('pan');
+      loadClausePreset(0);
+      calculateFinancialSchedule();
+      addTelemetryLog('SYSTEM_BOOT', 'Paytm FlowAI Financial Core initialized successfully.');
+      addTelemetryLog('DPI_CONNECT', 'DPI Stack Active: AA + DigiLocker + e-NACH • Sub-30s SLA Online.');
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a581676c2cbc3afb',t:'MTc5NDI3NTQwMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a581676c2cbc3afb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
