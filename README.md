@@ -96,3 +96,18 @@ Developed with absolute precision for the **Paytm Build for India** hackathon ch
 
 ---
 *Built with absolute mastery by Yash🔥.*
+
+---
+
+## Real scanning and API status
+
+The current repository includes a browser-only document scanner that can:
+
+- capture a document from the device camera;
+- read JPG, PNG, and WebP files locally;
+- extract text with Tesseract.js;
+- detect PAN-like identifiers, visible amounts, dates, QR codes, and common barcodes.
+
+This scanning path does not require an API key. It uses the visitor's browser and sends no document image to Tesseract's service; the Tesseract library is loaded from a CDN.
+
+The application flow is still a frontend demonstration. A real Paytm payment, loan, insurance, NSDL verification, or DigiLocker approval requires official merchant/business credentials and server-side APIs. Never place Paytm merchant secrets, salts, or private keys in `index.html` or another browser file.

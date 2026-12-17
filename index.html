@@ -12,6 +12,7 @@
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -226,7 +227,7 @@
             <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-paytm-slateDark/80 border border-paytm-borderDark">
               <span class="w-2 h-2 rounded-full bg-paytm-green animate-ping"></span>
               <span class="w-2 h-2 rounded-full bg-paytm-green -ml-3.5"></span>
-              <span class="font-mono text-paytm-green font-semibold">Gemini 4 Argon Active</span>
+              <span class="font-mono text-paytm-green font-semibold">Browser Demo Active</span>
               <span class="text-slate-400">• 99.98% SLA</span>
             </div>
             <div class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-paytm-dark/60 text-slate-300 border border-paytm-blue font-mono text-[11px]">
@@ -380,7 +381,7 @@
 
         <!-- Drag & Drop Upload Zone -->
         <div id="dropZone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="triggerFileInput()" class="border-2 border-dashed border-slate-300 hover:border-paytm-cyan bg-slate-50/80 hover:bg-sky-50/40 rounded-2xl p-4 text-center cursor-pointer transition-all duration-200 group">
-          <input type="file" id="fileInput" class="hidden" accept="image/*,.pdf" onchange="handleFileSelect(event)">
+          <input type="file" id="fileInput" class="hidden" accept="image/jpeg,image/png,image/webp" onchange="handleFileSelect(event)">
           <div class="flex items-center justify-center space-x-3 text-slate-600">
             <div class="w-10 h-10 rounded-xl bg-paytm-cyan/10 text-paytm-cyan flex items-center justify-center group-hover:scale-110 transition-transform">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -389,8 +390,11 @@
             </div>
             <div class="text-left text-xs">
               <p class="font-bold text-slate-800">Drag & Drop custom KYC/Salary/Claim doc or <span class="text-paytm-cyan underline">browse</span></p>
-              <p class="text-slate-400">PDF, JPG, PNG up to 25MB • Auto-encrypted via AES-256 GCM</p>
+              <p class="text-slate-400">JPG or PNG up to 25MB • Browser-only OCR • No API key</p>
             </div>
+            <button type="button" onclick="event.stopPropagation(); openCamera()" class="ml-2 shrink-0 px-3 py-2 rounded-xl bg-paytm-deep text-white text-xs font-bold hover:bg-paytm-blue transition">
+              <span>📷 Scan with camera</span>
+            </button>
           </div>
         </div>
 
@@ -779,7 +783,7 @@
                 <svg class="w-5 h-5 text-paytm-deep animate-pulse" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
                 </svg>
-                <span id="btnSubmitText">One-Tap Instant Submit to Paytm API</span>
+                <span id="btnSubmitText">Run Demo Application Flow</span>
               </span>
               <div class="absolute inset-0 bg-white/20 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out"></div>
             </button>
@@ -988,7 +992,28 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- MODAL 2: SUCCESS SUBMISSION CONFIRMATION -->
+  <!-- MODAL 2: CAMERA SCANNER -->
+  <!-- ========================================== -->
+  <div id="cameraModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-paytm-deep text-white rounded-3xl max-w-2xl w-full p-5 space-y-4 shadow-2xl border border-paytm-borderDark">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold">Document camera</h3>
+          <p id="cameraStatus" class="text-xs text-slate-400">Camera access requires HTTPS or localhost.</p>
+        </div>
+        <button type="button" onclick="closeCamera()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Close</button>
+      </div>
+      <div class="relative overflow-hidden rounded-2xl bg-black aspect-video">
+        <video id="cameraVideo" class="w-full h-full object-cover" autoplay playsinline muted></video>
+        <div class="absolute inset-x-[12%] inset-y-[18%] border-2 border-paytm-cyan rounded-xl pointer-events-none"></div>
+      </div>
+      <button type="button" onclick="captureFromCamera()" class="w-full py-3 rounded-xl bg-paytm-cyan text-paytm-deep font-black">Capture document</button>
+    </div>
+  </div>
+  <canvas id="captureCanvas" class="hidden"></canvas>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: SUCCESS SUBMISSION CONFIRMATION -->
   <!-- ========================================== -->
   <div id="successModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
     <div class="bg-gradient-to-b from-paytm-dark to-paytm-deep text-white rounded-3xl max-w-lg w-full p-8 space-y-6 shadow-2xl border border-paytm-borderDark text-center relative overflow-hidden">
@@ -1485,7 +1510,7 @@
         document.getElementById('moduleCTitle').textContent = "Module C • Dynamic Financial Engine & Instant Disbursal API";
         document.getElementById('moduleCSubtitle').textContent = "Real-Time Compound Amortization • Credit Tier APR Calibration • Sub-30s NPCI E-Mandate";
         document.getElementById('sliderLabelPrimary').textContent = "Requested Credit Amount:";
-        document.getElementById('btnSubmitText').textContent = "One-Tap Instant Submit to Paytm API";
+        document.getElementById('btnSubmitText').textContent = "Run Demo Application Flow";
 
         document.getElementById('tenureContainer').classList.remove('hidden');
         document.getElementById('cibilScoreLabel').textContent = "Score: 792 (Super Prime Tier 1) • Verified";
@@ -1670,17 +1695,111 @@
         processUploadedFile(e.target.files[0]);
       }
     }
-    function processUploadedFile(file) {
+    let cameraStream = null;
+
+    async function openCamera() {
+      const modal = document.getElementById('cameraModal');
+      const status = document.getElementById('cameraStatus');
+      modal.classList.remove('hidden');
+      if (!navigator.mediaDevices?.getUserMedia) {
+        status.textContent = 'Camera API is unavailable in this browser. Use the upload option.';
+        return;
+      }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+          audio: false
+        });
+        document.getElementById('cameraVideo').srcObject = cameraStream;
+        status.textContent = 'Align the document inside the frame.';
+      } catch (error) {
+        status.textContent = `Camera access failed: ${error.message}`;
+      }
+    }
+
+    function closeCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      document.getElementById('cameraModal').classList.add('hidden');
+    }
+
+    function captureFromCamera() {
+      const video = document.getElementById('cameraVideo');
+      if (!video.videoWidth) return;
+      const canvas = document.getElementById('captureCanvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      closeCamera();
+      canvas.toBlob(blob => {
+        if (blob) processUploadedFile(new File([blob], `camera-${Date.now()}.jpg`, { type: 'image/jpeg' }));
+      }, 'image/jpeg', 0.92);
+    }
+
+    async function scanBarcode(imageSource) {
+      if (!('BarcodeDetector' in window)) return null;
+      try {
+        const detector = new BarcodeDetector({ formats: ['qr_code', 'ean_13', 'ean_8', 'code_128', 'pdf417', 'aztec'] });
+        const codes = await detector.detect(imageSource);
+        return codes.length ? codes.map(code => code.rawValue).join('\n') : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function processUploadedFile(file) {
       playSound('scan');
-      addTelemetryLog('DOCUMENT_INGEST', `User uploaded custom file: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`);
-      
-      // Auto-switch to Salary or Invoice preset to demonstrate full vision analysis
-      if (file.name.toLowerCase().includes('salary') || file.name.toLowerCase().includes('payslip')) {
-        loadDocumentPreset('salary');
-      } else if (file.name.toLowerCase().includes('bill') || file.name.toLowerCase().includes('hospital') || file.name.toLowerCase().includes('claim')) {
-        loadDocumentPreset('invoice');
-      } else {
-        loadDocumentPreset('pan');
+      addTelemetryLog('DOCUMENT_INGEST', `Processing local file: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`);
+      if (!file.type.startsWith('image/') || file.size > 25 * 1024 * 1024) {
+        alert('Please upload a JPG or PNG image smaller than 25 MB. PDF OCR is not enabled in this browser-only build.');
+        return;
+      }
+
+      const imageUrl = URL.createObjectURL(file);
+      const container = document.getElementById('svgDocumentContainer');
+      container.innerHTML = `<img id="uploadedPreview" src="${imageUrl}" class="w-full h-full object-contain bg-white" alt="Uploaded document">`;
+      document.getElementById('docCanvasTitle').textContent = file.name.toUpperCase();
+      document.getElementById('boundingBoxesLayer').innerHTML = '';
+      retriggerLaserScan();
+      document.getElementById('badgeIntegrity').textContent = 'Integrity: OCR in progress';
+      document.getElementById('ocrFieldList').innerHTML = '<div class="col-span-full p-3 rounded-xl bg-white border text-xs font-bold text-slate-600 animate-pulse">Reading document locally…</div>';
+
+      try {
+        const image = document.getElementById('uploadedPreview');
+        await image.decode();
+        const barcodeValue = await scanBarcode(image);
+        if (!window.Tesseract) throw new Error('OCR library failed to load');
+
+        const result = await Tesseract.recognize(image, 'eng', {
+          logger: progress => {
+            if (progress.status === 'recognizing text') {
+              document.getElementById('badgeIntegrity').textContent = `Integrity: OCR ${Math.round((progress.progress || 0) * 100)}%`;
+            }
+          }
+        });
+        const ocrText = result.data.text || '';
+        const panMatch = ocrText.match(/\b[A-Z]{5}[0-9]{4}[A-Z]\b/);
+        const amountMatch = ocrText.match(/(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
+        const dateMatches = ocrText.match(/\b(?:\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{4}[\/.-]\d{1,2}[\/.-]\d{1,2})\b/g);
+        const fields = [];
+        if (panMatch) fields.push({ key: 'Permanent PAN ID', value: panMatch[0], conf: 'OCR detected', verified: true });
+        if (amountMatch) fields.push({ key: 'Detected Amount', value: amountMatch[0], conf: 'OCR detected', verified: true });
+        if (dateMatches?.length) fields.push({ key: 'Detected Date', value: dateMatches[0], conf: 'OCR detected', verified: true });
+        if (barcodeValue) fields.push({ key: 'Detected Barcode / QR', value: barcodeValue.slice(0, 120), conf: 'Device scan', verified: true });
+        if (!fields.length) fields.push({ key: 'OCR Result', value: ocrText.trim().slice(0, 180) || 'No text detected', conf: 'Needs clearer image', verified: false });
+
+        renderExtractedFields(fields);
+        document.getElementById('badgeTamper').innerHTML = '<span>Local OCR • No server upload</span>';
+        document.getElementById('badgeIntegrity').textContent = `Integrity: ${ocrText.trim() ? 'text extracted' : 'no text found'}`;
+        addTelemetryLog('OCR_VISION', `Local OCR extracted ${ocrText.length} characters from ${file.name}`);
+        if (barcodeValue) addTelemetryLog('BARCODE_SCAN', `Barcode/QR detected: ${barcodeValue.slice(0, 120)}`);
+        URL.revokeObjectURL(imageUrl);
+      } catch (error) {
+        document.getElementById('badgeIntegrity').textContent = 'Integrity: OCR unavailable';
+        document.getElementById('ocrFieldList').innerHTML = `<div class="col-span-full p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">${error.message}</div>`;
+        addTelemetryLog('OCR_ERROR', error.message);
       }
     }
 
@@ -1882,7 +2001,7 @@
             <svg class="w-5 h-5 text-paytm-deep animate-pulse" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
             </svg>
-            <span id="btnSubmitText">One-Tap Instant Submit to Paytm API</span>
+            <span id="btnSubmitText">Run Demo Application Flow</span>
           </span>
         `;
 
@@ -1896,7 +2015,7 @@
       const isLoan = appState.currentJourney === 'loan';
       const amountStr = isLoan ? document.getElementById('displayCalcNetDisbursal').textContent : '₹1,84,500.00';
       
-      document.getElementById('modalSuccessHeadline').textContent = `${amountStr} Disbursal Approved!`;
+      document.getElementById('modalSuccessHeadline').textContent = `${amountStr} Demo Result — API Approval Required`;
       document.getElementById('modalTxnId').textContent = `PAYTM-AI-TXN-2026-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
       document.getElementById('modalUtrRef').textContent = `UTR${Math.floor(100000000000 + Math.random() * 900000000000)}`;
 
